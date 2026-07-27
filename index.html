@@ -98,10 +98,10 @@ a{color:var(--accent-cyan);text-decoration:none;transition:all .3s}a:hover{color
 .section-block ul,.section-block ol{padding-left:24px}
 
 /* Arabic Explanation Box */
-.arabic{font-family:var(--font-arabic);direction:rtl;text-align:right;background:rgba(139,92,246,0.06);border-right:4px solid var(--accent-purple);padding:18px 22px;border-radius:var(--radius-md);margin:14px 0;line-height:2.1;font-size:1rem;color:#d4d4f0}
+.arabic{font-family:var(--font-arabic);direction:rtl;text-align:right;background:rgba(139,92,246,0.08);border-right:4px solid var(--accent-purple);padding:18px 22px;border-radius:var(--radius-md);margin:16px 0;line-height:2.1;font-size:1rem;color:#d4d4f0}
 .arabic strong{color:#fff;font-weight:700}
-.use-case-box{background:rgba(6,182,212,0.06);border-right:4px solid var(--accent-cyan);padding:16px 20px;border-radius:var(--radius-md);margin:12px 0;font-family:var(--font-arabic);direction:rtl;text-align:right;line-height:2}
-.use-case-box .title{color:var(--accent-cyan);font-weight:700;font-size:1.05rem;margin-bottom:6px}
+.use-case-box{background:rgba(6,182,212,0.06);border-left:4px solid var(--accent-cyan);padding:16px 20px;border-radius:var(--radius-md);margin:14px 0;line-height:1.8}
+.use-case-box .title{color:var(--accent-cyan);font-weight:700;font-size:1rem;margin-bottom:6px}
 
 /* Code blocks */
 .code-block{position:relative;background:#0d0d22;border:1px solid var(--border-color);border-radius:var(--radius-md);margin:16px 0;overflow:hidden}
@@ -305,11 +305,11 @@ tr:hover td{background:var(--bg-glass)}
 <!-- HERO -->
 <section class="hero animate-in" id="hero">
   <div class="hero-badge">&#128218; Module 3 &middot; Session 13 of 15</div>
-  <h1>JS Objects, Arrays, ES6+ &amp; Full LocalStorage CRUD</h1>
-  <p class="subtitle">الدليل الشامل للتعامل مع البيانات في الجافاسكريبت: الكائنات، المصفوفات، مميزات ES6+ الحديثة، حفظ البيانات في LocalStorage، وبناء تطبيق CRUD كاملاً من الصفر!</p>
+  <h1>JavaScript Objects, Arrays, ES6+ &amp; LocalStorage CRUD</h1>
+  <p class="subtitle">Comprehensive developer guide to JavaScript data management: Objects, Arrays, modern ES6+ features, persistent browser LocalStorage, and step-by-step production CRUD architecture.</p>
   <div class="hero-meta">
     <div class="hero-meta-item">&#9202; 6 Hours</div>
-    <div class="hero-meta-item">&#128218; 9 Main Topics</div>
+    <div class="hero-meta-item">&#128218; 9 Core Topics</div>
     <div class="hero-meta-item">&#9989; Full LocalStorage CRUD App</div>
     <div class="hero-meta-item">&#9889; Production-Ready JS</div>
   </div>
@@ -338,15 +338,15 @@ tr:hover td{background:var(--bg-glass)}
 <div class="toc-box animate-in delay-2" id="toc">
   <h3>&#128203; Table of Contents</h3>
   <ol class="toc-list">
-    <li><a href="#topic1">1. JavaScript Objects &amp; Object Literals (الكائنات وخصائصها)</a></li>
+    <li><a href="#topic1">1. JavaScript Objects &amp; Object Literals</a></li>
     <li><a href="#topic2">2. Object Methods, "this" Keyword &amp; Built-in Helpers</a></li>
-    <li><a href="#topic3">3. Constructor Functions &amp; ES6 Classes (OOP Blueprint)</a></li>
-    <li><a href="#topic4">4. JavaScript Arrays Basics (المصفوفات والفهرسة)</a></li>
+    <li><a href="#topic3">3. Constructor Functions &amp; ES6 Classes (OOP Blueprints)</a></li>
+    <li><a href="#topic4">4. JavaScript Arrays Basics (Creation &amp; Memory Allocation)</a></li>
     <li><a href="#topic5">5. Essential Array Methods (push, pop, shift, splice, slice)</a></li>
     <li><a href="#topic6">6. Array Iteration &amp; Functional Methods (map, filter, reduce, find)</a></li>
     <li><a href="#topic7">7. ES6+ Modern Syntax (Arrow Functions, Destructuring, Spread/Rest)</a></li>
-    <li><a href="#topic8">8. Web Storage API — LocalStorage &amp; SessionStorage (حفظ البيانات)</a></li>
-    <li><a href="#topic9">9. Complete CRUD Operations Architecture (إدارة البيانات الكاملا)</a></li>
+    <li><a href="#topic8">8. Web Storage API — LocalStorage &amp; SessionStorage Persistence</a></li>
+    <li><a href="#topic9">9. Complete CRUD Operations Architecture (Create, Read, Update, Delete, Search)</a></li>
     <li><a href="#project">Practice Project: Full Product Management System with LocalStorage CRUD</a></li>
     <li><a href="#interview">Interview Prep Questions</a></li>
     <li><a href="#mcq">Interactive MCQ Quiz</a></li>
@@ -360,15 +360,15 @@ tr:hover td{background:var(--bg-glass)}
 <section class="section-block animate-in delay-3" id="objectives">
   <h3><span>&#127919;</span> Session Learning Objectives</h3>
   <ul class="objectives">
-    <li>فهم هيكل الكائنات (Objects) وكيفية نمذجة البيانات الواقعية (Real-World Entities).</li>
-    <li>استخدام Dot Notation و Bracket Notation للوصول الديناميكي للخصائص.</li>
-    <li>التعامل مع الكلمة المحجوزة <code>this</code> ومحاذير استخدامها مع الـ Arrow Functions.</li>
-    <li>بناء فئات ومخططات برمجية مكررة باستخدام ES6 <code>class</code> و <code>constructor</code>.</li>
-    <li>إتقان دواّل المصفوفات للتعديل والقص: <code>push</code>, <code>pop</code>, <code>shift</code>, <code>unshift</code>, <code>splice</code>, <code>slice</code>.</li>
-    <li>معالجة البيانات declaratively باستخدام <code>forEach</code>, <code>map</code>, <code>filter</code>, <code>reduce</code>, <code>find</code>.</li>
-    <li>الكتابة بكود نظيف وحديث عبر ES6+ (Arrow Functions, Destructuring, Spread `...`, Rest).</li>
-    <li>حفظ البيانات بشكل دائم في المتصفح باستخدام <code>localStorage</code> والدواّل <code>JSON.stringify()</code> و <code>JSON.parse()</code>.</li>
-    <li>تطبيق دورة حياة البيانات الكاملة <strong>CRUD Operations (Create, Read, Update, Delete, Search)</strong> بالتفصيل.</li>
+    <li>Model complex real-world entities cleanly using JavaScript Object Literals.</li>
+    <li>Access properties dynamically using Dot notation and mandatory Bracket notation cases.</li>
+    <li>Master the <code>this</code> keyword binding inside object methods and avoid arrow function traps.</li>
+    <li>Instantiate reusable object blueprints using modern ES6 <code>class</code> and <code>constructor</code> syntax.</li>
+    <li>Manipulate JavaScript Arrays using mutator methods (<code>push</code>, <code>pop</code>, <code>splice</code>) and non-mutating helpers (<code>slice</code>, <code>includes</code>).</li>
+    <li>Transform data declaratively using functional iteration pipeline: <code>forEach</code>, <code>map</code>, <code>filter</code>, <code>reduce</code>, and <code>find</code>.</li>
+    <li>Write clean, concise code with ES6+ syntax: Arrow functions, Destructuring, and Spread/Rest operators.</li>
+    <li>Persist data permanently in the user's browser using <code>localStorage</code> with <code>JSON.stringify()</code> and <code>JSON.parse()</code>.</li>
+    <li>Build a complete, production-grade <strong>CRUD Application (Create, Read, Update, Delete, Search)</strong>.</li>
   </ul>
 </section>
 
@@ -401,7 +401,7 @@ tr:hover td{background:var(--bg-glass)}
   <h3>&#129504; Warm-Up Quiz</h3>
   <div class="quiz">
     <div class="quiz-question">
-      <div class="quiz-q">1. ما هي الخاصية التي تُبقي البيانات محفوظة داخل المتصفح حتى بعد إغلاق الجهاز وتمرير الأيام؟</div>
+      <div class="quiz-q">1. Which browser API keeps data saved persistently even after closing the browser tab or restarting the PC?</div>
       <div class="quiz-options">
         <div class="quiz-option" onclick="checkAnswer(this,false)">sessionStorage</div>
         <div class="quiz-option" onclick="checkAnswer(this,true)">localStorage</div>
@@ -410,12 +410,12 @@ tr:hover td{background:var(--bg-glass)}
       </div>
     </div>
     <div class="quiz-question">
-      <div class="quiz-q">2. لماذا نستخدم JSON.stringify() قبل حفظ الكائن في LocalStorage؟</div>
+      <div class="quiz-q">2. Why is JSON.stringify() required before storing an object inside LocalStorage?</div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this,false)">لتسريع الكود</div>
-        <div class="quiz-option" onclick="checkAnswer(this,true)">لأن LocalStorage تقبل نصوص (Strings) فقط ولا تخزن الكائنات مباشرةً</div>
-        <div class="quiz-option" onclick="checkAnswer(this,false)">لتشفير البيانات من الهكر</div>
-        <div class="quiz-option" onclick="checkAnswer(this,false)">لحذف العناصر المكررة</div>
+        <div class="quiz-option" onclick="checkAnswer(this,false)">To encrypt the data for security</div>
+        <div class="quiz-option" onclick="checkAnswer(this,true)">Because LocalStorage only stores string data and cannot store raw objects directly</div>
+        <div class="quiz-option" onclick="checkAnswer(this,false)">To speed up JavaScript execution</div>
+        <div class="quiz-option" onclick="checkAnswer(this,false)">To remove duplicate object properties</div>
       </div>
     </div>
   </div>
@@ -428,35 +428,33 @@ tr:hover td{background:var(--bg-glass)}
   <div class="topic-header">
     <div class="topic-number">1</div>
     <h2>JavaScript Objects &amp; Object Literals</h2>
-    <p class="topic-subtitle">مفهوم الكائنات، لماذا نستخدمها؟ وطرق الوصول والتعديل والحذف للخصائص</p>
+    <p class="topic-subtitle">Data Modeling with Key-Value Pairs, Property Accessors, and Dynamic Keys</p>
   </div>
 
+  <!-- English Explanation FIRST -->
   <div class="section-block">
-    <h3>&#128218; الشرح التفصيلي: ما هو الكائن ولماذا نستخدمه؟</h3>
-    <p>An <strong>Object</strong> in JavaScript is a standalone collection of related properties and methods stored as key-value pairs. Objects represent real-world entities cleanly.</p>
+    <h3>&#128218; Technical Overview &amp; Why We Use Objects</h3>
+    <p>An <strong>Object</strong> in JavaScript is a fundamental data structure used to store collections of related data and functionality as key-value pairs. While primitive data types (String, Number, Boolean) hold a single value, an Object allows us to bundle multiple attributes describing a single real-world entity (e.g., a User, a Product, an Order) under one variable name.</p>
     
-    <div class="arabic">
-      <strong>ليه بنحتاج الكائنات (Objects) في الحياة العملية؟</strong><br>
-      تخيل إنك بتعمل موقع متجر إلكتروني. لو مش عندك كائنات، هتحتاج تعمل متغير لكل حاجة:<br>
-      <span class="inline-code">let productName = "iPhone 15"; let productPrice = 999; let productStock = 50;</span><br>
-      تخيل بقى لو عندك 1000 منتج! هتعمل 3000 متغير؟! طبعاً مستحيل!<br>
-      الـ <strong>Object</strong> بيحل المشكلة دي بإنه بيجمع كل البيانات الخاصة بعنصر واحد جوه مكان واحد باسم: <strong>Product</strong>.
-    </div>
-
     <div class="use-case-box">
-      <div class="title">&#128161; متى نستخدم Dot Notation ومتى نستخدم Bracket Notation؟</div>
-      1. <strong>Dot Notation (<span class="inline-code">user.name</span>):</strong> الطريقة الأسهل والأكثر استخداماً لما تكون عارف اسم الـ Key مسبقاً وبدون مسافات.<br>
-      2. <strong>Bracket Notation (<span class="inline-code">user['name']</span>):</strong> <u>إجبارية</u> في حالتين:<br>
-      &nbsp;&nbsp;أ) لما اسم المفتاح يكون مخزن جوه متغير: <span class="inline-code">const key = 'email'; console.log(user[key]);</span><br>
-      &nbsp;&nbsp;ب) لما اسم المفتاح يحتوي على مسافات أو رموز خاصة: <span class="inline-code">user["first name"]</span>.
+      <div class="title">&#128161; Property Accessors: Dot Notation vs Bracket Notation</div>
+      <ul>
+        <li><strong>Dot Notation (<code>object.property</code>):</strong> The cleaner, primary choice when the property name is a valid identifier known in advance.</li>
+        <li><strong>Bracket Notation (<code>object['property']</code>):</strong> <u>Mandatory</u> in two scenarios:
+          <ol>
+            <li>When accessing properties dynamically using a variable: <code>const key = 'email'; console.log(user[key]);</code></li>
+            <li>When property keys contain spaces or special characters: <code>user['first name']</code></li>
+          </ol>
+        </li>
+      </ul>
     </div>
   </div>
 
   <div class="section-block">
-    <h3>&#128187; Example Code: Object Literals, Dynamic Keys &amp; Nested Objects</h3>
+    <h3>&#128187; Example Code: Object Literals &amp; Dynamic Property Mutation</h3>
     <div class="code-block">
       <div class="code-header"><span class="code-lang">JavaScript</span><button class="code-copy">Copy</button></div>
-      <pre><span class="cm">/* 1. Creating a Product Object */</span>
+      <pre><span class="cm">/* 1. Creating a Product Object Literal */</span>
 <span class="kw">const</span> product = {
   id: <span class="num">501</span>,
   title: <span class="str">"Wireless Headphones"</span>,
@@ -464,22 +462,33 @@ tr:hover td{background:var(--bg-glass)}
   category: <span class="str">"Electronics"</span>,
   colors: [<span class="str">"Black"</span>, <span class="str">"Silver"</span>],
   inStock: <span class="kw">true</span>,
-  rating: { score: <span class="num">4.8</span>, count: <span class="num">120</span> } <span class="cm">// Nested object!</span>
+  rating: { score: <span class="num">4.8</span>, count: <span class="num">120</span> } <span class="cm">// Nested Object</span>
 };
 
-<span class="cm">/* 2. Accessing properties */</span>
+<span class="cm">/* 2. Reading properties */</span>
 console.<span class="fn">log</span>(product.<span class="prop">title</span>);             <span class="cm">// Dot notation -> "Wireless Headphones"</span>
-console.<span class="fn">log</span>(product.<span class="prop">rating</span>.<span class="prop">score</span>);       <span class="cm">// Nested access -> 4.8</span>
-console.<span class="fn">log</span>(product.<span class="prop">colors</span>[<span class="num">0</span>]);          <span class="cm">// Array inside object -> "Black"</span>
+console.<span class="fn">log</span>(product.<span class="prop">rating</span>.<span class="prop">score</span>);       <span class="cm">// Nested object property -> 4.8</span>
 
-<span class="cm">/* 3. Dynamic Property Access with Variables */</span>
-<span class="kw">const</span> searchProperty = <span class="str">"category"</span>;
-console.<span class="fn">log</span>(product[searchProperty]);    <span class="cm">// "Electronics"</span>
+<span class="cm">/* 3. Dynamic Property Access via Variable */</span>
+<span class="kw">const</span> searchKey = <span class="str">"category"</span>;
+console.<span class="fn">log</span>(product[searchKey]);         <span class="cm">// Bracket notation -> "Electronics"</span>
 
-<span class="cm">/* 4. Adding, Updating & Deleting */</span>
+<span class="cm">/* 4. Adding, Updating & Deleting Properties */</span>
 product.<span class="prop">discount</span> = <span class="num">15</span>;                   <span class="cm">// Add new property</span>
 product.<span class="prop">price</span> = <span class="num">135</span>;                      <span class="cm">// Update existing property</span>
-<span class="kw">delete</span> product.<span class="prop">inStock</span>;                  <span class="cm">// Remove property</span></pre>
+<span class="kw">delete</span> product.<span class="prop">inStock</span>;                  <span class="cm">// Delete property</span></pre>
+    </div>
+  </div>
+
+  <!-- Simplified Arabic Explanation SECOND -->
+  <div class="section-block">
+    <div class="arabic">
+      <strong>💡 الشرح المبسط بالعامية المصرية:</strong><br>
+      ليه بنحتاج الكائنات (Objects) في الحياة العملية؟<br>
+      تخيل إنك بتعمل موقع متجر إلكتروني. لو مش عندك كائنات، هتحتاج تعمل متغير لكل حاجة:<br>
+      <span class="inline-code">let productName = "iPhone 15"; let productPrice = 999; let productStock = 50;</span><br>
+      تخيل بقى لو عندك 1000 منتج! هتعمل 3000 متغير؟! طبعاً مستحيل!<br>
+      الـ <strong>Object</strong> بيحل المشكلة دي بإنه بيجمع كل البيانات الخاصة بعنصر واحد جوه مكان واحد باسم: <strong>Product</strong>.
     </div>
   </div>
 
@@ -505,36 +514,40 @@ product.<span class="prop">price</span> = <span class="num">135</span>;         
   <div class="topic-header">
     <div class="topic-number">2</div>
     <h2>Object Methods &amp; "this" Keyword</h2>
-    <p class="topic-subtitle">الدوال الكائنية، فهم كلمة this، والـ Built-in Object Helpers</p>
+    <p class="topic-subtitle">Encapsulating Logic, Context Binding with "this", and Built-in Object Methods</p>
   </div>
 
+  <!-- English Explanation FIRST -->
   <div class="section-block">
-    <h3>&#128218; الشرح التفصيلي: ما هي الـ Method ولماذا تتأثر كلمة this؟</h3>
-    <div class="arabic">
-      <strong>1. ما هي الـ Method؟</strong><br>
-      لما نحط دالة (Function) كـ Property جوه كائن، بيبقى اسمها <strong>Method</strong>. الدالة دي بتكون مسؤولة عن تنفيذ عمليات على بيانات الكائن نفسه.<br><br>
-      <strong>2. سر الكلمة المحجوزة <span class="inline-code">this</span>:</strong><br>
-      كلمة <span class="inline-code">this</span> تعني "صاحب الكود حالياً" أو الكائن الذي استدعى الدالة.<br><br>
-      ⚠️ <strong>تحذير خطير جداً للطلاب (Common Pitfall):</strong><br>
-      الـ Arrow Functions <u>مش بتمتلك</u> كلمة <span class="inline-code">this</span> خاصة بيها! لو كتبت Method باستخدام Arrow Function جوه الكائن، كلمة <span class="inline-code">this</span> هتشير للـ Window/Global Scope وهيطلع لك <span class="inline-code">undefined</span>! دايماً استخدم الـ Regular Method Syntax جوه الكائنات.
+    <h3>&#128218; Technical Overview: Methods, "this" Binding &amp; Arrow Function Traps</h3>
+    <p>When a function is assigned as a property of an object, it is called a <strong>Method</strong>. Inside a method, the special keyword <code>this</code> references the execution context — i.e., the specific object instance invoking the method.</p>
+    
+    <div class="callout warning">
+      <span class="callout-icon">&#9888;</span>
+      <div class="callout-content">
+        <div class="callout-title">Critical Developer Warning: Arrow Functions &amp; "this"</div>
+        <div class="callout-body">
+          Arrow functions do <strong>NOT</strong> have their own <code>this</code> binding. Instead, they capture <code>this</code> lexically from the parent enclosing scope (which is usually the global <code>window</code> object in browsers). Never use arrow functions to define object methods if you intend to access internal object properties via <code>this</code>!
+        </div>
+      </div>
     </div>
 
     <div class="table-wrapper">
       <table>
-        <thead><tr><th>Built-in Method</th><th>الوظيفة والناتج</th><th>مثال الاستخدام</th></tr></thead>
+        <thead><tr><th>Built-in Method</th><th>Return Value &amp; Purpose</th><th>Example Usage</th></tr></thead>
         <tbody>
-          <tr><td><code>Object.keys(obj)</code></td><td>ترجع مصفوفة بأسماء كل الـ Keys في الكائن</td><td><code>['id', 'title', 'price']</code></td></tr>
-          <tr><td><code>Object.values(obj)</code></td><td>ترجع مصفوفة بقيم كل الـ Values في الكائن</td><td><code>[501, 'Headphones', 135]</code></td></tr>
-          <tr><td><code>Object.entries(obj)</code></td><td>ترجع مصفوفة ثنائية تحتوي على كل <code>[key, value]</code></td><td><code>[['price', 135], ...]</code></td></tr>
-          <tr><td><code>Object.assign(dst, src)</code></td><td>تدمج كائنين أو تعمل نسخ سطحي (Shallow Copy)</td><td><code>Object.assign({}, user)</code></td></tr>
-          <tr><td><code>Object.freeze(obj)</code></td><td>تتجمّد الكائن تماماً وتمنع أي تعديل أو إضافة أو حذف!</td><td><code>Object.freeze(config)</code></td></tr>
+          <tr><td><code>Object.keys(obj)</code></td><td>Returns an Array of all enumerable property names (keys)</td><td><code>['id', 'title', 'price']</code></td></tr>
+          <tr><td><code>Object.values(obj)</code></td><td>Returns an Array of all property values</td><td><code>[501, 'Headphones', 135]</code></td></tr>
+          <tr><td><code>Object.entries(obj)</code></td><td>Returns an Array of <code>[key, value]</code> key-value pair arrays</td><td><code>[['price', 135], ...]</code></td></tr>
+          <tr><td><code>Object.assign(target, src)</code></td><td>Copies properties from source to target (Shallow Copy)</td><td><code>Object.assign({}, user)</code></td></tr>
+          <tr><td><code>Object.freeze(obj)</code></td><td>Freezes an object: prevents adding, deleting, or mutating properties!</td><td><code>Object.freeze(config)</code></td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
   <div class="section-block">
-    <h3>&#128187; Example Code: Bank Account with Methods &amp; Object Helpers</h3>
+    <h3>&#128187; Example Code: Method Implementation &amp; Object Helpers</h3>
     <div class="code-block">
       <div class="code-header"><span class="code-lang">JavaScript</span><button class="code-copy">Copy</button></div>
       <pre><span class="kw">const</span> wallet = {
@@ -542,23 +555,36 @@ product.<span class="prop">price</span> = <span class="num">135</span>;         
   balance: <span class="num">2500</span>,
   currency: <span class="str">"EGP"</span>,
 
-  <span class="cm">/* Correct Regular Method Syntax */</span>
+  <span class="cm">/* Correct Regular Method Syntax (bound to 'wallet') */</span>
   deposit(<span class="prop">amount</span>) {
     <span class="kw">this</span>.<span class="prop">balance</span> += amount;
     <span class="kw">return</span> <span class="str">`Success! New Balance: ${this.balance} ${this.currency}`</span>;
   },
 
-  <span class="cm">/* ❌ Wrong: Arrow function destroys 'this' inside objects! */</span>
+  <span class="cm">/* ❌ Pitfall: Arrow function breaks 'this' context inside objects! */</span>
   getOwnerWrong: () =&gt; {
-    <span class="kw">return</span> <span class="kw">this</span>.<span class="prop">owner</span>; <span class="cm">// undefined! 'this' points to global window object</span>
+    <span class="kw">return</span> <span class="kw">this</span>.<span class="prop">owner</span>; <span class="cm">// Returns undefined! 'this' points to window object</span>
   }
 };
 
 console.<span class="fn">log</span>(wallet.<span class="mth">deposit</span>(<span class="num">500</span>)); <span class="cm">// Success! New Balance: 3000 EGP</span>
 
-<span class="cm">/* Inspecting object keys and values */</span>
+<span class="cm">/* Utility Inspection */</span>
 console.<span class="fn">log</span>(Object.<span class="mth">keys</span>(wallet));   <span class="cm">// ["owner", "balance", "currency", "deposit", "getOwnerWrong"]</span>
 console.<span class="fn">log</span>(Object.<span class="mth">values</span>(wallet)); <span class="cm">// ["Yousef Eldbah", 3000, "EGP", ...]</span></pre>
+    </div>
+  </div>
+
+  <!-- Simplified Arabic Explanation SECOND -->
+  <div class="section-block">
+    <div class="arabic">
+      <strong>💡 الشرح المبسط بالعامية المصرية:</strong><br>
+      1. <strong>ما هي الـ Method؟</strong><br>
+      لما نحط دالة (Function) كـ Property جوه كائن، بيبقى اسمها <strong>Method</strong>. الدالة دي بتكون مسؤولة عن تنفيذ عمليات على بيانات الكائن نفسه.<br><br>
+      2. <strong>سر الكلمة المحجوزة <span class="inline-code">this</span>:</strong><br>
+      كلمة <span class="inline-code">this</span> تعني "صاحب الكود حالياً" أو الكائن الذي استدعى الدالة.<br><br>
+      ⚠️ <strong>تحذير خطير جداً للطلاب:</strong><br>
+      الـ Arrow Functions <u>مش بتمتلك</u> كلمة <span class="inline-code">this</span> خاصة بيها! لو كتبت Method باستخدام Arrow Function جوه الكائن، كلمة <span class="inline-code">this</span> هتشير للـ Window/Global Scope وهيطلع لك <span class="inline-code">undefined</span>! دايماً استخدم الـ Regular Method Syntax جوه الكائنات.
     </div>
   </div>
 </section>
@@ -570,17 +596,18 @@ console.<span class="fn">log</span>(Object.<span class="mth">values</span>(walle
   <div class="topic-header">
     <div class="topic-number">3</div>
     <h2>Constructor Functions &amp; ES6 Classes</h2>
-    <p class="topic-subtitle">إنشاء القوالب البرمجية المكررة واستخدام البرمجة كائنية التوجه (OOP)</p>
+    <p class="topic-subtitle">Object-Oriented Programming (OOP) Blueprints &amp; Class Instantiation</p>
   </div>
 
+  <!-- English Explanation FIRST -->
   <div class="section-block">
-    <h3>&#128218; الشرح التفصيلي: الـ Blueprints والبرمجة الكائنية</h3>
-    <div class="arabic">
-      <strong>لماذا نحتاج الـ ES6 Classes؟</strong><br>
-      لو الموقع بتاعك فيه 10,000 مستخدم، مش هتكتب كائن لكل مستخدم يدوياً بالطريقة اللي فاتت!<br>
-      بنعمل <strong>Class</strong> (مخطط هندسي)، وبنستخدم كلمة <span class="inline-code">new</span> عشان ننشئ نسخة (Instance) لكل مستخدم جديد في خطوة واحدة.<br>
-      الـ Class بتحتوي على <strong><span class="inline-code">constructor()</span></strong> وهي الدالة التي تنفذ فوراً لحظة بناء الكائن لتمرير البيانات الأولية.
-    </div>
+    <h3>&#128218; Technical Overview: Why We Use Classes as Blueprints</h3>
+    <p>Creating individual object literals manually becomes redundant when dealing with hundreds of instances sharing the same structure (e.g., users, products, orders). ES6 <strong>Classes</strong> serve as blueprints to instantiate multiple objects with identical properties and methods efficiently using the <code>new</code> operator.</p>
+    
+    <ul>
+      <li><code>constructor()</code>: A special method executed automatically upon creating a new instance to initialize instance properties.</li>
+      <li><code>new</code> Keyword: Creates a blank object, binds <code>this</code> to the new instance, and returns it automatically.</li>
+    </ul>
   </div>
 
   <div class="section-block">
@@ -595,18 +622,28 @@ console.<span class="fn">log</span>(Object.<span class="mth">values</span>(walle
     <span class="kw">this</span>.<span class="prop">role</span> = role;
   }
 
-  <span class="cm">/* Instance Method shared by all users */</span>
+  <span class="cm">/* Instance Method shared across all user instances */</span>
   getBadge() {
     <span class="kw">return</span> <span class="str">`[${this.role.toUpperCase()}] ${this.name}`</span>;
   }
 }
 
-<span class="cm">/* Creating instances using 'new' */</span>
+<span class="cm">/* Creating object instances using 'new' */</span>
 <span class="kw">const</span> u1 = <span class="kw">new</span> <span class="fn">User</span>(<span class="num">1</span>, <span class="str">"Ahmed Ali"</span>);
 <span class="kw">const</span> u2 = <span class="kw">new</span> <span class="fn">User</span>(<span class="num">2</span>, <span class="str">"Sara Hassan"</span>, <span class="str">"Instructor"</span>);
 
 console.<span class="fn">log</span>(u1.<span class="mth">getBadge</span>()); <span class="cm">// "[STUDENT] Ahmed Ali"</span>
 console.<span class="fn">log</span>(u2.<span class="mth">getBadge</span>()); <span class="cm">// "[INSTRUCTOR] Sara Hassan"</span></pre>
+    </div>
+  </div>
+
+  <!-- Simplified Arabic Explanation SECOND -->
+  <div class="section-block">
+    <div class="arabic">
+      <strong>💡 الشرح المبسط بالعامية المصرية:</strong><br>
+      لو الموقع بتاعك فيه 10,000 مستخدم، مش هتكتب كائن لكل مستخدم يدوياً بالطريقة اللي فاتت!<br>
+      بنعمل <strong>Class</strong> (مخطط هندسي)، وبنستخدم كلمة <span class="inline-code">new</span> عشان ننشئ نسخة (Instance) لكل مستخدم جديد في خطوة واحدة.<br>
+      الـ Class بتحتوي على <strong><span class="inline-code">constructor()</span></strong> وهي الدالة التي تنفذ فوراً لحظة بناء الكائن لتمرير البيانات الأولية.
     </div>
   </div>
 </section>
@@ -618,16 +655,21 @@ console.<span class="fn">log</span>(u2.<span class="mth">getBadge</span>()); <sp
   <div class="topic-header">
     <div class="topic-number">4</div>
     <h2>JavaScript Arrays Basics</h2>
-    <p class="topic-subtitle">المصفوفات: كيفية تخزين القوائم، الفهرسة (Indexing)، وطول المصفوفة</p>
+    <p class="topic-subtitle">Ordered Collections, Zero-Based Indexing, and Data Structure Choice Guide</p>
   </div>
 
+  <!-- English Explanation FIRST -->
   <div class="section-block">
-    <h3>&#128218; الشرح التفصيلي: متى نستخدم Array ومتى نستخدم Object؟</h3>
+    <h3>&#128218; Technical Overview: When to Use Arrays vs Objects</h3>
+    <p>An <strong>Array</strong> is an ordered list of elements where each item is identified by a zero-based numeric <code>index</code>. Arrays are designed to hold sequences of related items.</p>
+    
     <div class="use-case-box">
-      <div class="title">&#128161; الفرق الجوهري في اختيار بناء البيانات:</div>
-      - نستخدم <strong>Object</strong> عندما نريد وصف <u>عنصر مفرد واحد</u> بخصائص متنوعة (مثل: صفات مستخدم معين).<br>
-      - نستخدم <strong>Array</strong> عندما نريد تخزين <u>قائمة مرتبة من العناصر المتشابهة</u> (مثل: قائمة منتجات المتجر، قائمة الطلاب).<br>
-      - الشكل الأقوى في برمجة الويب هو: <strong>Array of Objects</strong> <code>[{...}, {...}, {...}]</code>!
+      <div class="title">&#128161; Architectural Decision Guide: Array vs Object vs Array of Objects</div>
+      <ul>
+        <li><strong>Use Object:</strong> When describing a <u>single entity</u> with named attributes (e.g., a user profile, a product record).</li>
+        <li><strong>Use Array:</strong> When storing an <u>ordered collection</u> of similar items (e.g., product prices, user IDs).</li>
+        <li><strong>Use Array of Objects:</strong> The dominant web pattern for managing datasets (e.g., <code>[{ id: 1, title: 'Item A' }, { id: 2, title: 'Item B' }]</code>).</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -639,22 +681,25 @@ console.<span class="fn">log</span>(u2.<span class="mth">getBadge</span>()); <sp
   <div class="topic-header">
     <div class="topic-number">5</div>
     <h2>Essential Array Methods</h2>
-    <p class="topic-subtitle">دواّل التعديل والقص والبحث: push, pop, shift, unshift, splice, slice, includes</p>
+    <p class="topic-subtitle">Mutator Methods vs Non-Mutating Pure Array Utilities</p>
   </div>
 
+  <!-- English Explanation FIRST -->
   <div class="section-block">
-    <h3>&#128218; جدول دواّل المصفوفات الشامل ومقارنة التعديل</h3>
+    <h3>&#128218; Comprehensive Array Method Reference &amp; Mutability Matrix</h3>
+    <p>JavaScript provides built-in methods for array manipulation. Understanding which methods modify the original array (Mutators) versus those returning a fresh array (Non-Mutating) is vital for state management.</p>
+    
     <div class="table-wrapper">
       <table>
-        <thead><tr><th>Method</th><th>الوظيفة الاستخدامية</th><th>هل تعدل المصفوفة الأصلية؟ (Mutate)</th></tr></thead>
+        <thead><tr><th>Method</th><th>Technical Purpose</th><th>Mutates Original Array?</th></tr></thead>
         <tbody>
-          <tr><td><code>push(val)</code></td><td>إضافة عنصر في <strong>آخر</strong> المصفوفة</td><td>نعم (Mutates)</td></tr>
-          <tr><td><code>pop()</code></td><td>حذف آخر عنصر من المصفوفة وإرجاعه</td><td>نعم (Mutates)</td></tr>
-          <tr><td><code>unshift(val)</code></td><td>إضافة عنصر في <strong>أول</strong> المصفوفة</td><td>نعم (Mutates)</td></tr>
-          <tr><td><code>shift()</code></td><td>حذف أول عنصر من المصفوفة</td><td>نعم (Mutates)</td></tr>
-          <tr><td><code>splice(index, count, newItem)</code></td><td>السكين السويسري: إضافة أو حذف أو استبدال عناصر من أي مكان!</td><td>نعم (Mutates)</td></tr>
-          <tr><td><code>slice(start, end)</code></td><td>قص جزء من المصفوفة وإرجاعه في <strong>مصفوفة جديدة</strong> بدون لمس الأصل!</td><td>❌ لا (Non-mutating)</td></tr>
-          <tr><td><code>includes(val)</code></td><td>التحقق هل العنصر موجود بالمصفوفة؟ (يرجع true/false)</td><td>❌ لا (Non-mutating)</td></tr>
+          <tr><td><code>push(element)</code></td><td>Appends one or more elements to the <strong>END</strong> of the array</td><td>Yes (Mutates)</td></tr>
+          <tr><td><code>pop()</code></td><td>Removes and returns the <strong>LAST</strong> element of the array</td><td>Yes (Mutates)</td></tr>
+          <tr><td><code>unshift(element)</code></td><td>Inserts one or more elements at the <strong>BEGINNING</strong> of the array</td><td>Yes (Mutates)</td></tr>
+          <tr><td><code>shift()</code></td><td>Removes and returns the <strong>FIRST</strong> element of the array</td><td>Yes (Mutates)</td></tr>
+          <tr><td><code>splice(start, deleteCount, ...items)</code></td><td>Swiss-Army Knife: Removes, replaces, or inserts elements at any position</td><td>Yes (Mutates)</td></tr>
+          <tr><td><code>slice(start, end)</code></td><td>Extracts a sub-section into a <strong>NEW array</strong> without modifying original</td><td>❌ No (Pure)</td></tr>
+          <tr><td><code>includes(value)</code></td><td>Checks if array contains value (returns true/false)</td><td>❌ No (Pure)</td></tr>
         </tbody>
       </table>
     </div>
@@ -684,22 +729,25 @@ console.<span class="fn">log</span>(u2.<span class="mth">getBadge</span>()); <sp
   <div class="topic-header">
     <div class="topic-number">6</div>
     <h2>Array Iteration (map, filter, reduce, find)</h2>
-    <p class="topic-subtitle">الدوران والتحويل الذكي بدون كتابة for loops معقدة</p>
+    <p class="topic-subtitle">Declarative Higher-Order Functions for Modern Data Pipelines</p>
+  </div>
+
+  <!-- English Explanation FIRST -->
+  <div class="section-block">
+    <h3>&#128218; Higher-Order Iteration Utilities: When to Use Which?</h3>
+    <p>Higher-order array methods accept callback functions to process array elements declaratively without writing manual <code>for</code> loops.</p>
+    
+    <ul>
+      <li><code>forEach(callback)</code>: Executes side-effects for each element. <u>Returns undefined</u> (does not create a new array).</li>
+      <li><code>map(callback)</code>: Transforms every element into a new value and returns a <strong>brand-new array of identical length</strong>.</li>
+      <li><code>filter(callback)</code>: Tests each element with a condition and returns a <strong>new array containing only passing elements</strong>.</li>
+      <li><code>reduce(accumulator, current)</code>: Aggregates array elements down into a <strong>single accumulated value</strong> (e.g., total price sum).</li>
+      <li><code>find(callback)</code>: Returns the <strong>first single element</strong> satisfying the condition, or <code>undefined</code>.</li>
+    </ul>
   </div>
 
   <div class="section-block">
-    <h3>&#128218; الشرح التفصيلي: متى نستخدم كل ميثود بالظبط؟</h3>
-    <div class="arabic">
-      1. <strong><span class="inline-code">forEach(item =&gt; {})</span>:</strong> بنستخدمها لما نكون عايزين نلف على العناصر وننفذ حاجة لكل عنصر (زي طباعة أو تعديل DOM). <u>مش بترجع مصفوفة جديدة</u>.<br><br>
-      2. <strong><span class="inline-code">map(item =&gt; newItem)</span>:</strong> بنستخدمها لما نكون عايزين <strong>نحّول كل عنصر</strong> في المصفوفة لشكل تاني. بترجع مصفوفة جديدة بنفس العدد بالضبط (مثال: تحويل أسعار الأرقام لنصوص بها علامة $).<br><br>
-      3. <strong><span class="inline-code">filter(item =&gt; condition)</span>:</strong> بنستخدمها للفلترة والبحث! بترجع <strong>مصفوفة جديدة تحوي فقط العناصر اللي حققت الشرط</strong> (مثال: فلترة المنتجات التي سعرها أقل من 100$).<br><br>
-      4. <strong><span class="inline-code">reduce((acc, curr) =&gt; acc + curr, 0)</span>:</strong> بنستخدمها لتجميع عناصر المصفوفة كلها في قيمة واحدة فقط (مثال: حساب الإجمالي كلي لأسعار المنتجات في السلة).<br><br>
-      5. <strong><span class="inline-code">find(item =&gt; condition)</span>:</strong> بترجع <strong>أول عنصر مفرد</strong> يحقق الشرط (مثال: إيجاد مستخدم بالـ ID).
-    </div>
-  </div>
-
-  <div class="section-block">
-    <h3>&#128187; Example Code: Modern Functional Pipeline</h3>
+    <h3>&#128187; Example Code: Functional Data Processing Pipeline</h3>
     <div class="code-block">
       <div class="code-header"><span class="code-lang">JavaScript</span><button class="code-copy">Copy</button></div>
       <pre><span class="kw">const</span> products = [
@@ -708,14 +756,26 @@ console.<span class="fn">log</span>(u2.<span class="mth">getBadge</span>()); <sp
   { id: <span class="num">3</span>, name: <span class="str">"Shirt"</span>, price: <span class="num">40</span>, category: <span class="str">"Fashion"</span> }
 ];
 
-<span class="cm">/* 1. filter(): Get all Tech items */</span>
+<span class="cm">/* 1. filter(): Get all Tech products */</span>
 <span class="kw">const</span> techProducts = products.<span class="mth">filter</span>(<span class="prop">p</span> =&gt; p.<span class="prop">category</span> === <span class="str">"Tech"</span>);
 
-<span class="cm">/* 2. map(): Extract product names */</span>
+<span class="cm">/* 2. map(): Extract product titles */</span>
 <span class="kw">const</span> productNames = products.<span class="mth">map</span>(<span class="prop">p</span> =&gt; p.<span class="prop">name</span>); <span class="cm">// ["Laptop", "Mouse", "Shirt"]</span>
 
-<span class="cm">/* 3. reduce(): Calculate total stock value */</span>
+<span class="cm">/* 3. reduce(): Accumulate total stock valuation */</span>
 <span class="kw">const</span> grandTotal = products.<span class="mth">reduce</span>((<span class="prop">total</span>, <span class="prop">p</span>) =&gt; total + p.<span class="prop">price</span>, <span class="num">0</span>); <span class="cm">// 1065</span></pre>
+    </div>
+  </div>
+
+  <!-- Simplified Arabic Explanation SECOND -->
+  <div class="section-block">
+    <div class="arabic">
+      <strong>💡 الشرح المبسط بالعامية المصرية:</strong><br>
+      1. <strong><span class="inline-code">forEach(item =&gt; {})</span>:</strong> بنستخدمها لما نكون عايزين نلف على العناصر وننفذ حاجة لكل عنصر (زي طباعة أو تعديل DOM). <u>مش بترجع مصفوفة جديدة</u>.<br><br>
+      2. <strong><span class="inline-code">map(item =&gt; newItem)</span>:</strong> بنستخدمها لما نكون عايزين <strong>نحّول كل عنصر</strong> في المصفوفة لشكل تاني. بترجع مصفوفة جديدة بنفس العدد بالضبط.<br><br>
+      3. <strong><span class="inline-code">filter(item =&gt; condition)</span>:</strong> بنستخدمها للفلترة والبحث! بترجع <strong>مصفوفة جديدة تحوي فقط العناصر اللي حققت الشرط</strong>.<br><br>
+      4. <strong><span class="inline-code">reduce((acc, curr) =&gt; acc + curr, 0)</span>:</strong> بنستخدمها لتجميع عناصر المصفوفة كلها في قيمة واحدة فقط (مثال: حساب إجمالي الأسعار).<br><br>
+      5. <strong><span class="inline-code">find(item =&gt; condition)</span>:</strong> بترجع <strong>أول عنصر مفرد</strong> يحقق الشرط.
     </div>
   </div>
 </section>
@@ -727,12 +787,25 @@ console.<span class="fn">log</span>(u2.<span class="mth">getBadge</span>()); <sp
   <div class="topic-header">
     <div class="topic-number">7</div>
     <h2>ES6+ Modern Syntax Essentials</h2>
-    <p class="topic-subtitle">الدوال السهمية (Arrow Functions)، التفكيك (Destructuring)، الـ Spread Operator</p>
+    <p class="topic-subtitle">Arrow Functions, Destructuring Assignment, and Spread/Rest Operators</p>
   </div>
 
+  <!-- English Explanation FIRST -->
   <div class="section-block">
-    <h3>&#128218; الشرح التفصيلي: الـ Destructuring والـ Spread Operator</h3>
+    <h3>&#128218; Modern JavaScript Syntax Improvements</h3>
+    <p>ES6+ introduces concise syntax primitives that minimize boilerplate code and prevent mutation side-effects.</p>
+
+    <ul>
+      <li><strong>Arrow Functions:</strong> Concise function expression syntax with implicit returns for single-line expressions.</li>
+      <li><strong>Destructuring Assignment:</strong> Unpacking properties from objects <code>const { name, price } = product;</code> or elements from arrays into distinct variables cleanly.</li>
+      <li><strong>Spread Operator (<code>...</code>):</strong> Expands arrays/objects in-place, enabling immutable cloning and merging without modifying source data.</li>
+    </ul>
+  </div>
+
+  <!-- Simplified Arabic Explanation SECOND -->
+  <div class="section-block">
     <div class="arabic">
+      <strong>💡 الشرح المبسط بالعامية المصرية:</strong><br>
       - <strong>Destructuring (التفكيك):</strong> بدل ما تكتب <span class="inline-code">const name = user.name; const age = user.age;</span> بنكتب بخطوة واحدة: <span class="inline-code">const { name, age } = user;</span><br>
       - <strong>Spread Operator (<span class="inline-code">...</span>):</strong> بيعمل "فك وتفريغ" لعناصر مصفوفة أو كائن جوه مصفوفة/كائن جديد. بنستخدمه للنسخ الآمن بدون ما نعدل على الأصل (Immutability).
     </div>
@@ -746,50 +819,65 @@ console.<span class="fn">log</span>(u2.<span class="mth">getBadge</span>()); <sp
   <div class="topic-header">
     <div class="topic-number">8</div>
     <h2>Web Storage API — LocalStorage</h2>
-    <p class="topic-subtitle">حفظ البيانات بشكل دائم في متصفح المستخدم باستخدام LocalStorage و JSON</p>
+    <p class="topic-subtitle">Persistent Browser Storage, JSON Serialization, and Deserialization</p>
   </div>
 
+  <!-- English Explanation FIRST -->
   <div class="section-block">
-    <h3>&#128218; الشرح التفصيلي: ما هو LocalStorage وكيف يعمل؟</h3>
-    <p>The <strong>LocalStorage API</strong> allows web applications to store key-value data directly inside the user's browser persistently — even after closing the browser tab or restarting the computer!</p>
+    <h3>&#128218; Persistent Storage &amp; JSON Serialization Rules</h3>
+    <p>The <strong>LocalStorage API</strong> provides web applications with persistent key-value storage inside the user's browser that survives tab closures and browser restarts.</p>
 
-    <div class="arabic">
-      <strong>كل ما تحتاج معرفته عن LocalStorage:</strong><br>
-      1. <strong>الاستمرارية:</strong> البيانات بتفضل محفوظة إلى الأبد لحد ما المتصفح يمسحها أو كود الـ JS يمسحها.<br>
-      2. <strong>المساحة:</strong> حوالي 5MB لكل دُومين (مساحة ضخمة جداً للنصوص والكائنات).<br>
-      3. ❌ <strong>القيد الأهم:</strong> LocalStorage <u>بتخزن نصوص فقط (Strings)</u>! لو حاولت تخزن كائن أو مصفوفة مباشرةً، المتصفح هيحولها لنص غريب: <span class="inline-code">"[object Object]"</span> ويفسد البيانات!<br><br>
-      💡 <strong>الحل السحري:</strong><br>
-      - <strong>قبل الحفظ:</strong> نحول الكائن/المصفوفة لنص بـ <strong><span class="inline-code">JSON.stringify(data)</span></strong>.<br>
-      - <strong>بعد القراءة:</strong> نرجع النص لكائن/مصفوفة بـ <strong><span class="inline-code">JSON.parse(stringData)</span></strong>.
+    <div class="callout tip">
+      <span class="callout-icon">&#128161;</span>
+      <div class="callout-content">
+        <div class="callout-title">LocalStorage Rule: String Serialization Only</div>
+        <div class="callout-body">
+          LocalStorage only accepts String key-value pairs! Attempting to pass raw JavaScript objects or arrays directly causes implicit conversion to <code>"[object Object]"</code>, corrupting data.<br>
+          - <strong>Before Storing:</strong> Serialize objects using <code>JSON.stringify(object)</code>.<br>
+          - <strong>After Retrieving:</strong> Deserialize JSON strings back into live JS objects using <code>JSON.parse(string)</code>.
+        </div>
+      </div>
     </div>
 
     <div class="table-wrapper">
       <table>
-        <thead><tr><th>Method</th><th>الوظيفة</th><th>الكود النموذجي</th></tr></thead>
+        <thead><tr><th>API Method</th><th>Technical Action</th><th>Example Usage</th></tr></thead>
         <tbody>
-          <tr><td><code>localStorage.setItem(key, val)</code></td><td>حفظ قيمة في الـ LocalStorage</td><td><code>localStorage.setItem('user', JSON.stringify(obj))</code></td></tr>
-          <tr><td><code>localStorage.getItem(key)</code></td><td>قراءة قيمة من الـ LocalStorage</td><td><code>const data = JSON.parse(localStorage.getItem('user'))</code></td></tr>
-          <tr><td><code>localStorage.removeItem(key)</code></td><td>حذف مفتاح معين من الـ Storage</td><td><code>localStorage.removeItem('user')</code></td></tr>
-          <tr><td><code>localStorage.clear()</code></td><td>مسح كل بيانات الموقع المخزنة تماماً</td><td><code>localStorage.clear()</code></td></tr>
+          <tr><td><code>localStorage.setItem(key, val)</code></td><td>Stores key-value string pair in browser storage</td><td><code>localStorage.setItem('user', JSON.stringify(obj))</code></td></tr>
+          <tr><td><code>localStorage.getItem(key)</code></td><td>Retrieves string value by key (returns <code>null</code> if absent)</td><td><code>const data = JSON.parse(localStorage.getItem('user'))</code></td></tr>
+          <tr><td><code>localStorage.removeItem(key)</code></td><td>Deletes specific item by key name</td><td><code>localStorage.removeItem('user')</code></td></tr>
+          <tr><td><code>localStorage.clear()</code></td><td>Clears all stored entries for current origin</td><td><code>localStorage.clear()</code></td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
   <div class="section-block">
-    <h3>&#128187; Example Code: Safe LocalStorage Helper Functions</h3>
+    <h3>&#128187; Example Code: Safe LocalStorage Helpers</h3>
     <div class="code-block">
       <div class="code-header"><span class="code-lang">JavaScript</span><button class="code-copy">Copy</button></div>
-      <pre><span class="cm">/* Safe Object Saving */</span>
+      <pre><span class="cm">/* Safe Object Serialization & Storage */</span>
 <span class="kw">function</span> <span class="fn">saveToStorage</span>(<span class="prop">key</span>, <span class="prop">data</span>) {
   localStorage.<span class="mth">setItem</span>(key, JSON.<span class="mth">stringify</span>(data));
 }
 
-<span class="cm">/* Safe Object Retrieval with Fallback */</span>
+<span class="cm">/* Safe Retrieval & Deserialization with Fallback */</span>
 <span class="kw">function</span> <span class="fn">loadFromStorage</span>(<span class="prop">key</span>) {
   <span class="kw">const</span> raw = localStorage.<span class="mth">getItem</span>(key);
-  <span class="kw">return</span> raw ? JSON.<span class="mth">parse</span>(raw) : []; <span class="cm">// Returns empty array if null!</span>
+  <span class="kw">return</span> raw ? JSON.<span class="mth">parse</span>(raw) : []; <span class="cm">// Fallback to empty array if key doesn't exist!</span>
 }</pre>
+    </div>
+  </div>
+
+  <!-- Simplified Arabic Explanation SECOND -->
+  <div class="section-block">
+    <div class="arabic">
+      <strong>💡 الشرح المبسط بالعامية المصرية:</strong><br>
+      1. <strong>الاستمرارية:</strong> البيانات بتفضل محفوظة إلى الأبد لحد ما المتصفح يمسحها أو كود الـ JS يمسحها.<br>
+      2. ❌ <strong>القيد الأهم:</strong> LocalStorage <u>بتخزن نصوص فقط (Strings)</u>! لو حاولت تخزن كائن أو مصفوفة مباشرةً، المتصفح هيحولها لنص غريب: <span class="inline-code">"[object Object]"</span> ويفسد البيانات!<br><br>
+      💡 <strong>الحل السحري:</strong><br>
+      - <strong>قبل الحفظ:</strong> نحول الكائن/المصفوفة لنص بـ <strong><span class="inline-code">JSON.stringify(data)</span></strong>.<br>
+      - <strong>بعد القراءة:</strong> نرجع النص لكائن/مصفوفة بـ <strong><span class="inline-code">JSON.parse(stringData)</span></strong>.
     </div>
   </div>
 </section>
@@ -801,17 +889,31 @@ console.<span class="fn">log</span>(u2.<span class="mth">getBadge</span>()); <sp
   <div class="topic-header">
     <div class="topic-number">9</div>
     <h2>Complete CRUD Operations Architecture</h2>
-    <p class="topic-subtitle">دورة حياة البيانات الكاملة: Create, Read, Update, Delete &amp; Search</p>
+    <p class="topic-subtitle">Data Lifecycle: Create, Read, Update, Delete &amp; Search Filtering</p>
   </div>
 
+  <!-- English Explanation FIRST -->
   <div class="section-block">
-    <h3>&#128218; الشرح التفصيلي: ما هي عمليات الـ CRUD؟</h3>
+    <h3>&#128218; Architectural Breakdown of CRUD Systems</h3>
+    <p><strong>CRUD</strong> represents the 4 core data operations powering web applications globally:</p>
+    <ul>
+      <li><strong>C (Create):</strong> Form input validation &rarr; Instantiating Object &rarr; <code>array.push()</code> &rarr; <code>localStorage.setItem()</code>.</li>
+      <li><strong>R (Read):</strong> Retrieve string &rarr; <code>JSON.parse()</code> &rarr; Loop/Map &rarr; DOM innerHTML rendering.</li>
+      <li><strong>U (Update):</strong> Populate edit form &rarr; Mutate object by ID/Index &rarr; Re-save LocalStorage &rarr; Re-render DOM.</li>
+      <li><strong>D (Delete):</strong> <code>array.filter(item => item.id !== id)</code> &rarr; Re-save LocalStorage &rarr; Re-render DOM.</li>
+      <li><strong>S (Search):</strong> Live filtering using <code>array.filter()</code> and <code>string.includes()</code>.</li>
+    </ul>
+  </div>
+
+  <!-- Simplified Arabic Explanation SECOND -->
+  <div class="section-block">
     <div class="arabic">
+      <strong>💡 الشرح المبسط بالعامية المصرية:</strong><br>
       كلمة <strong>CRUD</strong> اختصار لأهم 4 عمليات بيعتمد عليهم أي موقع وتطبيق في العالم:<br>
-      - <strong>C (Create):</strong> إضافة عنصر جديد (عن طريق Form -> Push in Array -> Save Storage).<br>
-      - <strong>R (Read):</strong> قراءة وعرض البيانات في الجدول أو الصفحة (Get from Storage -> Map/Loop -> DOM Render).<br>
-      - <strong>U (Update):</strong> تعديل عنصر موجود (Fill Form -> Find by Index/ID -> Update Object -> Save Storage).<br>
-      - <strong>D (Delete):</strong> حذف عنصر من القائمة (Filter by ID -> Update Storage -> Re-render).<br>
+      - <strong>C (Create):</strong> إضافة عنصر جديد.<br>
+      - <strong>R (Read):</strong> قراءة وعرض البيانات في الصفحة.<br>
+      - <strong>U (Update):</strong> تعديل عنصر موجود في القائمة.<br>
+      - <strong>D (Delete):</strong> حذف عنصر بواسطة الـ ID.<br>
       - <strong>S (Search):</strong> البحث الفوري بفلترة القائمة بواسطة <span class="inline-code">filter()</span> و <span class="inline-code">includes()</span>.
     </div>
   </div>
@@ -824,7 +926,7 @@ console.<span class="fn">log</span>(u2.<span class="mth">getBadge</span>()); <sp
   <div class="topic-header">
     <div class="topic-number">&#9989;</div>
     <h2>Full CRUD Practice Project: Product Manager</h2>
-    <p class="topic-subtitle">تطبيق إداري كامل لإضافة، عرض، تعديل، حذف، وبحث المنتجات مع الحفظ الدائم في LocalStorage!</p>
+    <p class="topic-subtitle">Interactive Product Catalog with Persistent LocalStorage Operations</p>
   </div>
 
   <div class="section-block">
@@ -900,7 +1002,7 @@ console.<span class="fn">log</span>(u2.<span class="mth">getBadge</span>()); <sp
   <div class="topic-header">
     <div class="topic-number">&#127891;</div>
     <h2>Interview Prep</h2>
-    <p class="topic-subtitle">أسئلة المقابلات الفنية الشائعة حول Objects, LocalStorage و CRUD</p>
+    <p class="topic-subtitle">Technical Interview Q&amp;As on Objects, LocalStorage &amp; CRUD</p>
   </div>
 
   <div class="section-block">
@@ -932,7 +1034,7 @@ console.<span class="fn">log</span>(u2.<span class="mth">getBadge</span>()); <sp
   <div class="topic-header">
     <div class="topic-number">&#128203;</div>
     <h2>Interactive MCQ Quiz</h2>
-    <p class="topic-subtitle">اختبر معلوماتك لتقييم استيعابك للمحاضرة الثالثة عشرة</p>
+    <p class="topic-subtitle">Test Your Knowledge on Session 13 Topics</p>
   </div>
 
   <div class="quiz">
@@ -965,7 +1067,7 @@ console.<span class="fn">log</span>(u2.<span class="mth">getBadge</span>()); <sp
   <div class="topic-header">
     <div class="topic-number">&#128196;</div>
     <h2>Session Cheat Sheet</h2>
-    <p class="topic-subtitle">مرجع سريع لأهم أكواد الكائنات والمصفوفات و LocalStorage و CRUD</p>
+    <p class="topic-subtitle">Quick Code Reference for Objects, Arrays, LocalStorage &amp; CRUD</p>
   </div>
 
   <div class="cheat-sheet">
@@ -1007,19 +1109,19 @@ console.<span class="fn">log</span>(u2.<span class="mth">getBadge</span>()); <sp
   <div class="topic-header">
     <div class="topic-number">&#128214;</div>
     <h2>Summary</h2>
-    <p class="topic-subtitle">ملخص Session 13 — JS Data, LocalStorage &amp; CRUD</p>
+    <p class="topic-subtitle">Recap of Session 13 Concepts</p>
   </div>
 
   <div class="section-block">
     <div class="card" style="border-left:4px solid var(--accent-purple)">
       <h3>&#128218; What We Learned Today</h3>
       <ol style="padding-left:24px;color:var(--text-secondary);font-size:.95rem;line-height:2">
-        <li><strong>Objects &amp; Methods:</strong> نمذجة البيانات المعقدة والوصول بالـ Dot والـ Bracket Notation.</li>
-        <li><strong>Classes &amp; OOP:</strong> إنشاء القوالب المكررة عبر ES6 Classes.</li>
-        <li><strong>Array Functional Methods:</strong> احتراف التحويل والفلترة بـ <code>map</code>, <code>filter</code>, <code>reduce</code>.</li>
-        <li><strong>ES6+ Modern Syntax:</strong> Arrow functions, Destructuring, والـ Spread Operator.</li>
-        <li><strong>LocalStorage Persistence:</strong> حفظ واسترجاع البيانات بـ <code>JSON.stringify</code> و <code>JSON.parse</code>.</li>
-        <li><strong>Full LocalStorage CRUD Application:</strong> تطبيق متكامل لإدارة المنتجات (Create, Read, Update, Delete, Search).</li>
+        <li><strong>Objects &amp; Methods:</strong> Modeling entities with Dot and Bracket notation accessors.</li>
+        <li><strong>Classes &amp; OOP:</strong> Creating scalable blueprints using ES6 Classes and <code>constructor()</code>.</li>
+        <li><strong>Array Functional Methods:</strong> Transforming and searching data declaratively using <code>map</code>, <code>filter</code>, <code>reduce</code>.</li>
+        <li><strong>ES6+ Modern Syntax:</strong> Arrow functions, Destructuring, and Spread operator.</li>
+        <li><strong>LocalStorage Persistence:</strong> Storing and retrieving JSON data with <code>JSON.stringify</code> and <code>JSON.parse</code>.</li>
+        <li><strong>Full LocalStorage CRUD Application:</strong> End-to-end Product Management System (Create, Read, Update, Delete, Search).</li>
       </ol>
     </div>
   </div>
@@ -1030,7 +1132,7 @@ console.<span class="fn">log</span>(u2.<span class="mth">getBadge</span>()); <sp
   <div class="topic-header">
     <div class="topic-number">&#9654;</div>
     <h2>Next Session Preview</h2>
-    <p class="topic-subtitle">معاينة Session 14 — Asynchronous JavaScript (Promises &amp; Fetch API)</p>
+    <p class="topic-subtitle">Preview of Session 14 — Asynchronous JavaScript (Promises &amp; Fetch API)</p>
   </div>
   <div class="section-block">
     <div class="card" style="border-left:4px solid var(--accent-cyan)">
