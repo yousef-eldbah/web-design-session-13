@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="JavaScript Objects, Arrays, ES6+ & Full LocalStorage CRUD Operations — Session 13 of 15 | Web Design Bootcamp by Yousef Eldbah">
+<title>Session 13: Objects, Arrays, ES6+ & LocalStorage CRUD | Web Design Bootcamp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CSS RESET & ROOT ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-primary:#0a0a1a;--bg-secondary:#111128;--bg-card:rgba(255,255,255,0.04);
+  --bg-glass:rgba(255,255,255,0.06);--bg-glass-hover:rgba(255,255,255,0.1);
+  --text-primary:#e8e8f0;--text-secondary:#a0a0c0;--text-muted:#6a6a8a;
+  --accent-blue:#6366f1;--accent-purple:#8b5cf6;--accent-pink:#ec4899;
+  --accent-cyan:#06b6d4;--accent-green:#10b981;--accent-orange:#f59e0b;--accent-red:#ef4444;
+  --gradient-primary:linear-gradient(135deg,#6366f1,#8b5cf6,#ec4899);
+  --gradient-secondary:linear-gradient(135deg,#06b6d4,#10b981);
+  --gradient-gold:linear-gradient(135deg,#f59e0b,#ec4899);
+  --border-color:rgba(255,255,255,0.08);--border-glass:rgba(255,255,255,0.12);
+  --radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:24px;
+  --shadow-glow:0 0 30px rgba(99,102,241,0.15);
+  --sidebar-width:280px;--navbar-height:64px;
+  --font-main:'Inter',sans-serif;--font-mono:'JetBrains Mono',monospace;--font-arabic:'Cairo',sans-serif;
+}
+html{scroll-behavior:smooth;font-size:16px;scrollbar-width:thin;scrollbar-color:var(--accent-blue) var(--bg-secondary)}
+body{font-family:var(--font-main);background:var(--bg-primary);color:var(--text-primary);line-height:1.7;overflow-x:hidden}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--bg-secondary)}::-webkit-scrollbar-thumb{background:var(--accent-blue);border-radius:4px}
+::selection{background:rgba(99,102,241,0.3);color:#fff}
+a{color:var(--accent-cyan);text-decoration:none;transition:all .3s}a:hover{color:var(--accent-purple)}
+
+/* ===== NAVBAR ===== */
+.navbar{position:fixed;top:0;left:0;right:0;height:var(--navbar-height);background:rgba(10,10,26,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border-color);z-index:1000;display:flex;align-items:center;padding:0 24px;gap:16px}
+.navbar-brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.1rem}
+.navbar-brand .logo{width:36px;height:36px;background:var(--gradient-primary);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:900;color:#fff}
+.navbar-brand span{background:var(--gradient-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.navbar-center{flex:1}
+.navbar-search{background:var(--bg-glass);border:1px solid var(--border-glass);border-radius:var(--radius-md);padding:8px 16px;color:var(--text-primary);font-size:.9rem;width:320px;max-width:100%;outline:none;transition:all .3s}
+.navbar-search:focus{border-color:var(--accent-blue);box-shadow:0 0 0 3px rgba(99,102,241,0.15)}
+.nav-badge{background:var(--gradient-primary);color:#fff;padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:600}
+.hamburger{display:none;background:none;border:none;color:var(--text-primary);font-size:1.5rem;cursor:pointer;padding:4px}
+
+/* ===== SIDEBAR ===== */
+.sidebar{position:fixed;top:var(--navbar-height);left:0;width:var(--sidebar-width);height:calc(100vh - var(--navbar-height));background:rgba(17,17,40,0.95);backdrop-filter:blur(10px);border-right:1px solid var(--border-color);overflow-y:auto;padding:20px 0;z-index:900;transition:transform .3s}
+.sidebar-section{padding:0 16px;margin-bottom:24px}
+.sidebar-title{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);margin-bottom:8px;padding:0 12px}
+.sidebar-link{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:var(--radius-sm);color:var(--text-secondary);font-size:.85rem;font-weight:500;cursor:pointer;transition:all .2s;text-decoration:none}
+.sidebar-link:hover{background:var(--bg-glass-hover);color:var(--text-primary);text-decoration:none}
+.sidebar-link.active{background:rgba(99,102,241,0.15);color:var(--accent-blue);border-left:3px solid var(--accent-blue)}
+.sidebar-link .icon{font-size:1rem;width:20px;text-align:center}
+.sidebar-progress{margin:0 16px 20px;padding:16px;background:var(--bg-glass);border-radius:var(--radius-md);border:1px solid var(--border-color)}
+.progress-bar-container{height:6px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden;margin-top:8px}
+.progress-bar-fill{height:100%;background:var(--gradient-primary);border-radius:3px;transition:width .5s;width:0%}
+.progress-text{font-size:.75rem;color:var(--text-muted);margin-top:4px}
+
+/* ===== MAIN ===== */
+.main-content{margin-left:var(--sidebar-width);margin-top:var(--navbar-height);padding:40px 48px;max-width:calc(100% - var(--sidebar-width));min-height:100vh}
+.content-wrapper{max-width:920px;margin:0 auto}
+
+/* ===== HERO ===== */
+.hero{background:var(--bg-glass);border:1px solid var(--border-glass);border-radius:var(--radius-xl);padding:48px;margin-bottom:48px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;right:-20%;width:400px;height:400px;background:radial-gradient(circle,rgba(139,92,246,0.18),transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-30%;left:-10%;width:300px;height:300px;background:radial-gradient(circle,rgba(236,72,153,0.12),transparent 70%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.3);color:var(--accent-purple);padding:6px 14px;border-radius:20px;font-size:.8rem;font-weight:600;margin-bottom:16px}
+.hero h1{font-size:2.5rem;font-weight:900;line-height:1.2;margin-bottom:12px;background:linear-gradient(135deg,#8b5cf6,#ec4899,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .subtitle{font-size:1.1rem;color:var(--text-secondary);margin-bottom:24px;max-width:680px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:16px}
+.hero-meta-item{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--text-muted)}
+
+/* ===== INSTRUCTOR ===== */
+.instructor-card{background:var(--bg-glass);border:1px solid var(--border-glass);border-radius:var(--radius-xl);padding:32px;margin-bottom:48px;display:flex;gap:24px;align-items:center}
+.instructor-avatar{width:80px;height:80px;border-radius:50%;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:900;color:#fff;flex-shrink:0}
+.instructor-info h3{font-size:1.2rem;font-weight:700;margin-bottom:4px}
+.instructor-info .role{color:var(--accent-purple);font-size:.9rem;font-weight:500;margin-bottom:8px}
+.instructor-info .bio{color:var(--text-secondary);font-size:.85rem;margin-bottom:12px}
+.instructor-tags{display:flex;flex-wrap:wrap;gap:6px}
+.instructor-tag{background:var(--bg-glass);border:1px solid var(--border-color);padding:3px 10px;border-radius:12px;font-size:.75rem;color:var(--text-secondary)}
+
+/* ===== TOC ===== */
+.toc-box{background:var(--bg-glass);border:1px solid var(--border-glass);border-radius:var(--radius-lg);padding:24px;margin-bottom:40px}
+.toc-box h3{font-size:1rem;font-weight:700;margin-bottom:12px;color:#fff}
+.toc-list{list-style:none;padding:0;display:grid;gap:4px}
+.toc-list li a{color:var(--text-secondary);font-size:.85rem;padding:4px 0;display:block;transition:all .2s}
+.toc-list li a:hover{color:var(--accent-purple);text-decoration:none;padding-left:8px}
+
+/* ===== TOPIC SECTIONS ===== */
+.topic-section{margin-bottom:64px;scroll-margin-top:calc(var(--navbar-height) + 20px)}
+.topic-header{margin-bottom:28px}
+.topic-number{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:linear-gradient(135deg,#8b5cf6,#ec4899);border-radius:12px;font-weight:800;font-size:1.1rem;color:#fff;margin-bottom:12px}
+.topic-header h2{font-size:1.8rem;font-weight:800;margin-bottom:8px;color:#fff}
+.topic-header .topic-subtitle{color:var(--text-secondary);font-size:1rem}
+.section-block{margin-bottom:28px}
+.section-block h3{font-size:1.2rem;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;color:var(--text-primary)}
+.section-block h4{font-size:1rem;font-weight:600;margin:14px 0 8px;color:var(--accent-cyan)}
+.section-block p,.section-block li{color:var(--text-secondary);font-size:.95rem;margin-bottom:8px}
+.section-block ul,.section-block ol{padding-left:24px}
+
+/* Arabic Explanation Box */
+.arabic{font-family:var(--font-arabic);direction:rtl;text-align:right;background:rgba(139,92,246,0.06);border-right:4px solid var(--accent-purple);padding:18px 22px;border-radius:var(--radius-md);margin:14px 0;line-height:2.1;font-size:1rem;color:#d4d4f0}
+.arabic strong{color:#fff;font-weight:700}
+.use-case-box{background:rgba(6,182,212,0.06);border-right:4px solid var(--accent-cyan);padding:16px 20px;border-radius:var(--radius-md);margin:12px 0;font-family:var(--font-arabic);direction:rtl;text-align:right;line-height:2}
+.use-case-box .title{color:var(--accent-cyan);font-weight:700;font-size:1.05rem;margin-bottom:6px}
+
+/* Code blocks */
+.code-block{position:relative;background:#0d0d22;border:1px solid var(--border-color);border-radius:var(--radius-md);margin:16px 0;overflow:hidden}
+.code-header{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;background:rgba(255,255,255,0.03);border-bottom:1px solid var(--border-color);font-size:.8rem}
+.code-lang{color:var(--accent-cyan);font-weight:600}
+.code-copy{background:var(--bg-glass);border:1px solid var(--border-color);color:var(--text-secondary);padding:4px 12px;border-radius:6px;font-size:.75rem;cursor:pointer;transition:all .2s;font-family:var(--font-main)}
+.code-copy:hover{background:var(--accent-blue);color:#fff;border-color:var(--accent-blue)}
+.code-copy.copied{background:var(--accent-green);color:#fff;border-color:var(--accent-green)}
+pre{padding:16px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:.85rem;line-height:1.8;color:#c9d1d9}
+.inline-code{background:rgba(139,92,246,0.15);color:var(--accent-purple);padding:2px 8px;border-radius:4px;font-size:.85em;font-family:var(--font-mono)}
+/* Syntax Highlighting */
+.kw{color:#ff7b72}.str{color:#a5d6ff}.cm{color:#8b949e;font-style:italic}.fn{color:#d2a8ff}.mth{color:#06b6d4}.num{color:#f2cc60}.prop{color:#79c0ff}
+
+/* Callouts */
+.callout{border-radius:var(--radius-md);padding:16px 20px;margin:16px 0;border-left:4px solid;display:flex;gap:12px}
+.callout-icon{font-size:1.3rem;flex-shrink:0}
+.callout-content{flex:1}
+.callout-title{font-weight:700;font-size:.9rem;margin-bottom:4px}
+.callout-body{font-size:.88rem;color:var(--text-secondary);line-height:1.6}
+.callout.tip{background:rgba(16,185,129,0.08);border-color:var(--accent-green)}.callout.tip .callout-icon,.callout.tip .callout-title{color:var(--accent-green)}
+.callout.warning{background:rgba(245,158,11,0.08);border-color:var(--accent-orange)}.callout.warning .callout-icon,.callout.warning .callout-title{color:var(--accent-orange)}
+.callout.note{background:rgba(99,102,241,0.08);border-color:var(--accent-blue)}.callout.note .callout-icon,.callout.note .callout-title{color:var(--accent-blue)}
+.callout.info{background:rgba(6,182,212,0.08);border-color:var(--accent-cyan)}.callout.info .callout-icon,.callout.info .callout-title{color:var(--accent-cyan)}
+
+/* Cards */
+.card{background:var(--bg-glass);border:1px solid var(--border-glass);border-radius:var(--radius-lg);padding:24px;margin:12px 0;transition:all .3s}
+.card:hover{background:var(--bg-glass-hover);transform:translateY(-2px);box-shadow:var(--shadow-glow)}
+.card h4{font-size:1rem;font-weight:700;margin-bottom:8px;color:#fff}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0}
+.card-grid .card{margin:0}
+
+/* Objectives */
+.objectives{list-style:none;padding:0;display:grid;gap:8px}
+.objectives li{display:flex;align-items:flex-start;gap:10px;padding:10px 16px;background:var(--bg-glass);border-radius:var(--radius-sm);font-size:.9rem;color:var(--text-secondary)}
+.objectives li::before{content:'✔';color:var(--accent-green);font-weight:700;flex-shrink:0}
+
+/* Roadmap */
+.roadmap{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:20px 0;padding:20px;background:var(--bg-glass);border-radius:var(--radius-lg);border:1px solid var(--border-color)}
+.roadmap-step{padding:8px 14px;background:rgba(139,92,246,0.15);border-radius:var(--radius-md);font-size:.82rem;font-weight:500;color:var(--accent-purple)}
+.roadmap-arrow{color:var(--text-muted);font-size:1.1rem}
+
+/* Quiz */
+.quiz{background:var(--bg-glass);border:1px solid var(--border-glass);border-radius:var(--radius-lg);padding:24px;margin:16px 0}
+.quiz-question{padding:12px 0;border-bottom:1px solid var(--border-color)}
+.quiz-question:last-child{border:none}
+.quiz-q{font-weight:600;margin-bottom:10px;color:#fff;font-size:.95rem}
+.quiz-options{display:grid;gap:6px}
+.quiz-option{padding:8px 14px;border-radius:var(--radius-sm);font-size:.88rem;cursor:pointer;transition:all .2s;color:var(--text-secondary);background:var(--bg-card);border:1px solid transparent}
+.quiz-option:hover{background:var(--bg-glass-hover)}
+.quiz-option.correct{background:rgba(16,185,129,0.15);color:var(--accent-green);border-color:rgba(16,185,129,0.3)}
+.quiz-option.wrong{background:rgba(239,68,68,0.15);color:var(--accent-red);border-color:rgba(239,68,68,0.3)}
+
+/* Collapsible */
+.collapsible{margin:10px 0}
+.collapsible-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--bg-glass);border:1px solid var(--border-glass);border-radius:var(--radius-md);cursor:pointer;font-weight:600;font-size:.95rem;transition:all .3s;color:#fff}
+.collapsible-header:hover{background:var(--bg-glass-hover)}
+.collapsible-header .arrow{transition:transform .3s;font-size:.8rem}
+.collapsible.open .collapsible-header .arrow{transform:rotate(180deg)}
+.collapsible-body{max-height:0;overflow:hidden;transition:max-height .4s ease;padding:0 20px}
+.collapsible.open .collapsible-body{max-height:5000px;padding:16px 20px}
+
+/* Table */
+.table-wrapper{overflow-x:auto;margin:16px 0;border-radius:var(--radius-md);border:1px solid var(--border-color)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{background:rgba(139,92,246,0.12);padding:12px 16px;text-align:left;font-weight:600;color:var(--accent-purple);border-bottom:1px solid var(--border-color)}
+td{padding:10px 16px;border-bottom:1px solid var(--border-color);color:var(--text-secondary)}
+tr:hover td{background:var(--bg-glass)}
+
+/* Cheat sheet */
+.cheat-sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:16px 0}
+.cheat-item{background:var(--bg-glass);border:1px solid var(--border-glass);border-radius:var(--radius-md);padding:16px}
+.cheat-item h5{color:var(--accent-purple);font-size:.85rem;margin-bottom:8px}
+.cheat-item code{display:block;font-family:var(--font-mono);font-size:.8rem;color:var(--accent-green);margin:3px 0;line-height:1.5}
+
+/* ===== CRUD APP STYLES ===== */
+.crud-app{background:#080815;border:1px solid var(--border-glass);border-radius:var(--radius-xl);overflow:hidden;margin:24px 0;box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+.crud-header{background:linear-gradient(135deg,rgba(139,92,246,0.2),rgba(6,182,212,0.15));padding:24px 28px;border-bottom:1px solid var(--border-color)}
+.crud-header h3{font-size:1.4rem;font-weight:800;color:#fff;margin-bottom:4px}
+.crud-header p{color:var(--text-muted);font-size:.85rem}
+.crud-stats{display:flex;gap:16px;margin-top:16px;flex-wrap:wrap}
+.crud-stat{text-align:center;background:rgba(255,255,255,0.05);padding:10px 18px;border-radius:var(--radius-sm);border:1px solid var(--border-color);flex:1;min-width:120px}
+.crud-stat .stat-num{font-size:1.4rem;font-weight:800;display:block;line-height:1}
+.crud-stat .stat-label{font-size:.72rem;color:var(--text-muted);margin-top:4px}
+
+.crud-form{padding:24px 28px;border-bottom:1px solid var(--border-color);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.crud-form-full{grid-column:1/-1}
+.crud-input{background:rgba(255,255,255,0.06);border:1px solid var(--border-glass);border-radius:var(--radius-md);padding:11px 16px;color:#fff;font-size:.9rem;outline:none;transition:all .3s;font-family:var(--font-main);width:100%}
+.crud-input:focus{border-color:var(--accent-purple);box-shadow:0 0 0 3px rgba(139,92,246,0.15)}
+.crud-btn{background:linear-gradient(135deg,#8b5cf6,#ec4899);border:none;color:#fff;padding:12px 22px;border-radius:var(--radius-md);font-weight:700;cursor:pointer;font-size:.9rem;transition:all .3s;white-space:nowrap}
+.crud-btn:hover{opacity:.9;transform:scale(1.02)}
+.crud-btn.update{background:linear-gradient(135deg,#06b6d4,#10b981)}
+.crud-btn.cancel{background:rgba(255,255,255,0.1);color:var(--text-secondary)}
+
+.crud-toolbar{padding:14px 28px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border-color);gap:16px;flex-wrap:wrap;background:rgba(255,255,255,0.02)}
+.crud-search{background:rgba(255,255,255,0.05);border:1px solid var(--border-glass);border-radius:20px;padding:8px 18px;color:#fff;font-size:.85rem;width:280px;outline:none}
+.crud-search:focus{border-color:var(--accent-cyan)}
+
+.crud-table-wrapper{overflow-x:auto;padding:0}
+.crud-table{width:100%;border-collapse:collapse}
+.crud-table th{background:rgba(139,92,246,0.15);padding:14px 20px;text-align:left;font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--accent-purple)}
+.crud-table td{padding:14px 20px;border-bottom:1px solid rgba(255,255,255,0.04);font-size:.88rem}
+.crud-table tr:hover td{background:rgba(255,255,255,0.03)}
+.crud-badge{padding:3px 10px;border-radius:12px;font-size:.75rem;font-weight:600}
+.badge-electronics{background:rgba(6,182,212,0.15);color:var(--accent-cyan)}
+.badge-clothing{background:rgba(236,72,153,0.15);color:var(--accent-pink)}
+.badge-books{background:rgba(245,158,11,0.15);color:var(--accent-orange)}
+
+.crud-actions{display:flex;gap:8px}
+.btn-action{background:rgba(255,255,255,0.05);border:1px solid var(--border-color);color:var(--text-secondary);padding:6px 12px;border-radius:6px;font-size:.78rem;cursor:pointer;transition:all .2s}
+.btn-action.edit:hover{background:var(--accent-cyan);color:#fff;border-color:var(--accent-cyan)}
+.btn-action.delete:hover{background:var(--accent-red);color:#fff;border-color:var(--accent-red)}
+
+/* Live demo box */
+.live-demo{background:var(--bg-glass);border:1px solid var(--border-glass);border-radius:var(--radius-md);padding:20px;margin:16px 0}
+.live-demo h4{color:var(--accent-purple);font-size:.88rem;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.live-output{background:#080815;border:1px solid var(--border-color);border-radius:var(--radius-sm);padding:14px;font-family:var(--font-mono);font-size:.82rem;color:var(--accent-green);min-height:44px;margin-top:10px;white-space:pre-wrap;overflow-x:auto}
+.demo-target{padding:14px 20px;background:var(--bg-glass);border:1px dashed var(--border-glass);border-radius:var(--radius-sm);margin:10px 0;min-height:44px;transition:all .4s}
+.demo-btn{background:var(--bg-glass);border:1px solid var(--border-glass);color:var(--text-primary);padding:8px 16px;border-radius:var(--radius-sm);cursor:pointer;font-size:.85rem;transition:all .3s;margin:4px}
+.demo-btn:hover{background:var(--accent-purple);border-color:var(--accent-purple);color:#fff}
+.demo-btn.cyan:hover{background:var(--accent-cyan);border-color:var(--accent-cyan)}
+.demo-btn.pink:hover{background:var(--accent-pink);border-color:var(--accent-pink)}
+.demo-btn.green:hover{background:var(--accent-green);border-color:var(--accent-green)}
+.demo-btn.red:hover{background:var(--accent-red);border-color:var(--accent-red)}
+
+/* Array Visualiser */
+.array-vis{display:flex;gap:8px;flex-wrap:wrap;padding:12px;background:#080815;border:1px solid var(--border-color);border-radius:var(--radius-md);min-height:60px;align-items:center;margin:10px 0}
+.array-item{background:linear-gradient(135deg,rgba(139,92,246,0.25),rgba(236,72,153,0.2));border:1px solid var(--accent-purple);padding:8px 14px;border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:.85rem;color:#fff;display:flex;align-items:center;gap:6px;animation:slideIn .3s ease}
+.array-index{font-size:.7rem;color:var(--accent-cyan);background:rgba(6,182,212,0.15);padding:1px 5px;border-radius:4px}
+
+/* Footer */
+.footer{margin-top:80px;padding:40px;text-align:center;border-top:1px solid var(--border-color);color:var(--text-muted);font-size:.85rem}
+
+/* Animations */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
+.animate-in{animation:fadeInUp .6s ease forwards;opacity:0}
+.delay-1{animation-delay:.1s}.delay-2{animation-delay:.2s}.delay-3{animation-delay:.3s}
+
+/* Responsive */
+@media(max-width:1024px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main-content{margin-left:0;max-width:100%;padding:24px}.hamburger{display:block}}
+@media(max-width:768px){.hero h1{font-size:1.8rem}.hero{padding:28px}.instructor-card{flex-direction:column}.roadmap{flex-direction:column}.navbar-search{width:160px}.cheat-sheet{grid-template-columns:1fr}.crud-form{grid-template-columns:1fr}}
+@media(max-width:480px){.main-content{padding:16px}.hero h1{font-size:1.5rem}.topic-header h2{font-size:1.4rem}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <button class="hamburger" onclick="toggleSidebar()" aria-label="Toggle menu">&#9776;</button>
+  <div class="navbar-brand">
+    <div class="logo">W</div>
+    <span>Web Design Bootcamp</span>
+  </div>
+  <div class="navbar-center">
+    <input type="text" class="navbar-search" placeholder="Search topics..." id="searchInput" onkeyup="filterTopics()">
+  </div>
+  <span class="nav-badge">Session 13 / 15</span>
+</nav>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-progress">
+    <div style="font-size:.85rem;font-weight:600;color:#fff">Session Progress</div>
+    <div class="progress-bar-container"><div class="progress-bar-fill" id="progressBar"></div></div>
+    <div class="progress-text" id="progressText">0% Complete</div>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Getting Started</div>
+    <a class="sidebar-link" href="#hero"><span class="icon">&#127968;</span> Overview</a>
+    <a class="sidebar-link" href="#instructor"><span class="icon">&#128104;&#8205;&#127979;</span> Instructor</a>
+    <a class="sidebar-link" href="#objectives"><span class="icon">&#127919;</span> Objectives</a>
+    <a class="sidebar-link" href="#roadmap-section"><span class="icon">&#128506;</span> Roadmap</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Topics</div>
+    <a class="sidebar-link" href="#topic1"><span class="icon">&#128269;</span> Object Literals</a>
+    <a class="sidebar-link" href="#topic2"><span class="icon">&#9889;</span> Methods &amp; "this"</a>
+    <a class="sidebar-link" href="#topic3"><span class="icon">&#127959;</span> Constructors &amp; Classes</a>
+    <a class="sidebar-link" href="#topic4"><span class="icon">&#128208;</span> JS Arrays Basics</a>
+    <a class="sidebar-link" href="#topic5"><span class="icon">&#9986;</span> Array Methods</a>
+    <a class="sidebar-link" href="#topic6"><span class="icon">&#128073;</span> Array Iteration</a>
+    <a class="sidebar-link" href="#topic7"><span class="icon">&#128640;</span> ES6+ Features</a>
+    <a class="sidebar-link" href="#topic8"><span class="icon">&#128190;</span> LocalStorage API</a>
+    <a class="sidebar-link" href="#topic9"><span class="icon">&#9881;</span> Full CRUD Operations</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Practice</div>
+    <a class="sidebar-link" href="#project"><span class="icon">&#9989;</span> Full CRUD App (Products)</a>
+    <a class="sidebar-link" href="#interview"><span class="icon">&#127891;</span> Interview Questions</a>
+    <a class="sidebar-link" href="#mcq"><span class="icon">&#128203;</span> MCQ Quiz</a>
+    <a class="sidebar-link" href="#challenges"><span class="icon">&#127942;</span> Coding Challenges</a>
+    <a class="sidebar-link" href="#cheatsheet"><span class="icon">&#128196;</span> Cheat Sheet</a>
+    <a class="sidebar-link" href="#summary"><span class="icon">&#128214;</span> Summary</a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main-content">
+<div class="content-wrapper">
+
+<!-- HERO -->
+<section class="hero animate-in" id="hero">
+  <div class="hero-badge">&#128218; Module 3 &middot; Session 13 of 15</div>
+  <h1>JS Objects, Arrays, ES6+ &amp; Full LocalStorage CRUD</h1>
+  <p class="subtitle">الدليل الشامل للتعامل مع البيانات في الجافاسكريبت: الكائنات، المصفوفات، مميزات ES6+ الحديثة، حفظ البيانات في LocalStorage، وبناء تطبيق CRUD كاملاً من الصفر!</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">&#9202; 6 Hours</div>
+    <div class="hero-meta-item">&#128218; 9 Main Topics</div>
+    <div class="hero-meta-item">&#9989; Full LocalStorage CRUD App</div>
+    <div class="hero-meta-item">&#9889; Production-Ready JS</div>
+  </div>
+</section>
+
+<!-- INSTRUCTOR -->
+<section class="instructor-card animate-in delay-1" id="instructor">
+  <div class="instructor-avatar">YE</div>
+  <div class="instructor-info">
+    <h3>Yousef Eldbah</h3>
+    <div class="role">Full Stack Dev (React &amp; .NET) @ Dimensions IT</div>
+    <div class="bio">MERN Freelancer &middot; Instructor @ NTI &middot; Co-Founder @ MindLoop Academy &middot; ITI Graduate</div>
+    <div class="instructor-tags">
+      <span class="instructor-tag">JS Objects</span>
+      <span class="instructor-tag">Array Methods</span>
+      <span class="instructor-tag">ES6+ Features</span>
+      <span class="instructor-tag">LocalStorage</span>
+      <span class="instructor-tag">CRUD Operations</span>
+      <span class="instructor-tag">NTI Track</span>
+    </div>
+    <a href="https://www.linkedin.com/in/yousef-eldbah/" target="_blank" style="display:inline-flex;align-items:center;gap:4px;color:var(--accent-purple);font-size:.85rem;font-weight:500;margin-top:8px">LinkedIn Profile &#8599;</a>
+  </div>
+</section>
+
+<!-- TOC -->
+<div class="toc-box animate-in delay-2" id="toc">
+  <h3>&#128203; Table of Contents</h3>
+  <ol class="toc-list">
+    <li><a href="#topic1">1. JavaScript Objects &amp; Object Literals (الكائنات وخصائصها)</a></li>
+    <li><a href="#topic2">2. Object Methods, "this" Keyword &amp; Built-in Helpers</a></li>
+    <li><a href="#topic3">3. Constructor Functions &amp; ES6 Classes (OOP Blueprint)</a></li>
+    <li><a href="#topic4">4. JavaScript Arrays Basics (المصفوفات والفهرسة)</a></li>
+    <li><a href="#topic5">5. Essential Array Methods (push, pop, shift, splice, slice)</a></li>
+    <li><a href="#topic6">6. Array Iteration &amp; Functional Methods (map, filter, reduce, find)</a></li>
+    <li><a href="#topic7">7. ES6+ Modern Syntax (Arrow Functions, Destructuring, Spread/Rest)</a></li>
+    <li><a href="#topic8">8. Web Storage API — LocalStorage &amp; SessionStorage (حفظ البيانات)</a></li>
+    <li><a href="#topic9">9. Complete CRUD Operations Architecture (إدارة البيانات الكاملا)</a></li>
+    <li><a href="#project">Practice Project: Full Product Management System with LocalStorage CRUD</a></li>
+    <li><a href="#interview">Interview Prep Questions</a></li>
+    <li><a href="#mcq">Interactive MCQ Quiz</a></li>
+    <li><a href="#challenges">Coding Challenges</a></li>
+    <li><a href="#cheatsheet">Cheat Sheet</a></li>
+    <li><a href="#summary">Summary</a></li>
+  </ol>
+</div>
+
+<!-- OBJECTIVES -->
+<section class="section-block animate-in delay-3" id="objectives">
+  <h3><span>&#127919;</span> Session Learning Objectives</h3>
+  <ul class="objectives">
+    <li>فهم هيكل الكائنات (Objects) وكيفية نمذجة البيانات الواقعية (Real-World Entities).</li>
+    <li>استخدام Dot Notation و Bracket Notation للوصول الديناميكي للخصائص.</li>
+    <li>التعامل مع الكلمة المحجوزة <code>this</code> ومحاذير استخدامها مع الـ Arrow Functions.</li>
+    <li>بناء فئات ومخططات برمجية مكررة باستخدام ES6 <code>class</code> و <code>constructor</code>.</li>
+    <li>إتقان دواّل المصفوفات للتعديل والقص: <code>push</code>, <code>pop</code>, <code>shift</code>, <code>unshift</code>, <code>splice</code>, <code>slice</code>.</li>
+    <li>معالجة البيانات declaratively باستخدام <code>forEach</code>, <code>map</code>, <code>filter</code>, <code>reduce</code>, <code>find</code>.</li>
+    <li>الكتابة بكود نظيف وحديث عبر ES6+ (Arrow Functions, Destructuring, Spread `...`, Rest).</li>
+    <li>حفظ البيانات بشكل دائم في المتصفح باستخدام <code>localStorage</code> والدواّل <code>JSON.stringify()</code> و <code>JSON.parse()</code>.</li>
+    <li>تطبيق دورة حياة البيانات الكاملة <strong>CRUD Operations (Create, Read, Update, Delete, Search)</strong> بالتفصيل.</li>
+  </ul>
+</section>
+
+<!-- ROADMAP -->
+<section class="section-block" id="roadmap-section">
+  <h3>&#128506; Session Roadmap</h3>
+  <div class="roadmap">
+    <div class="roadmap-step">&#128269; Objects</div>
+    <span class="roadmap-arrow">&#10132;</span>
+    <div class="roadmap-step">&#9889; Methods &amp; "this"</div>
+    <span class="roadmap-arrow">&#10132;</span>
+    <div class="roadmap-step">&#127959; Classes</div>
+    <span class="roadmap-arrow">&#10132;</span>
+    <div class="roadmap-step">&#128208; Arrays</div>
+    <span class="roadmap-arrow">&#10132;</span>
+    <div class="roadmap-step">&#9986; Mutators</div>
+    <span class="roadmap-arrow">&#10132;</span>
+    <div class="roadmap-step">&#128073; map &amp; filter</div>
+    <span class="roadmap-arrow">&#10132;</span>
+    <div class="roadmap-step">&#128640; ES6+</div>
+    <span class="roadmap-arrow">&#10132;</span>
+    <div class="roadmap-step">&#128190; LocalStorage</div>
+    <span class="roadmap-arrow">&#10132;</span>
+    <div class="roadmap-step">&#9881; CRUD App</div>
+  </div>
+</section>
+
+<!-- WARM-UP QUIZ -->
+<section class="section-block" id="warmup">
+  <h3>&#129504; Warm-Up Quiz</h3>
+  <div class="quiz">
+    <div class="quiz-question">
+      <div class="quiz-q">1. ما هي الخاصية التي تُبقي البيانات محفوظة داخل المتصفح حتى بعد إغلاق الجهاز وتمرير الأيام؟</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this,false)">sessionStorage</div>
+        <div class="quiz-option" onclick="checkAnswer(this,true)">localStorage</div>
+        <div class="quiz-option" onclick="checkAnswer(this,false)">Memory Array</div>
+        <div class="quiz-option" onclick="checkAnswer(this,false)">JavaScript Variable</div>
+      </div>
+    </div>
+    <div class="quiz-question">
+      <div class="quiz-q">2. لماذا نستخدم JSON.stringify() قبل حفظ الكائن في LocalStorage؟</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this,false)">لتسريع الكود</div>
+        <div class="quiz-option" onclick="checkAnswer(this,true)">لأن LocalStorage تقبل نصوص (Strings) فقط ولا تخزن الكائنات مباشرةً</div>
+        <div class="quiz-option" onclick="checkAnswer(this,false)">لتشفير البيانات من الهكر</div>
+        <div class="quiz-option" onclick="checkAnswer(this,false)">لحذف العناصر المكررة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TOPIC 1: JAVASCRIPT OBJECTS & OBJECT LITERALS -->
+<!-- ============================================================ -->
+<section class="topic-section" id="topic1">
+  <div class="topic-header">
+    <div class="topic-number">1</div>
+    <h2>JavaScript Objects &amp; Object Literals</h2>
+    <p class="topic-subtitle">مفهوم الكائنات، لماذا نستخدمها؟ وطرق الوصول والتعديل والحذف للخصائص</p>
+  </div>
+
+  <div class="section-block">
+    <h3>&#128218; الشرح التفصيلي: ما هو الكائن ولماذا نستخدمه؟</h3>
+    <p>An <strong>Object</strong> in JavaScript is a standalone collection of related properties and methods stored as key-value pairs. Objects represent real-world entities cleanly.</p>
+    
+    <div class="arabic">
+      <strong>ليه بنحتاج الكائنات (Objects) في الحياة العملية؟</strong><br>
+      تخيل إنك بتعمل موقع متجر إلكتروني. لو مش عندك كائنات، هتحتاج تعمل متغير لكل حاجة:<br>
+      <span class="inline-code">let productName = "iPhone 15"; let productPrice = 999; let productStock = 50;</span><br>
+      تخيل بقى لو عندك 1000 منتج! هتعمل 3000 متغير؟! طبعاً مستحيل!<br>
+      الـ <strong>Object</strong> بيحل المشكلة دي بإنه بيجمع كل البيانات الخاصة بعنصر واحد جوه مكان واحد باسم: <strong>Product</strong>.
+    </div>
+
+    <div class="use-case-box">
+      <div class="title">&#128161; متى نستخدم Dot Notation ومتى نستخدم Bracket Notation؟</div>
+      1. <strong>Dot Notation (<span class="inline-code">user.name</span>):</strong> الطريقة الأسهل والأكثر استخداماً لما تكون عارف اسم الـ Key مسبقاً وبدون مسافات.<br>
+      2. <strong>Bracket Notation (<span class="inline-code">user['name']</span>):</strong> <u>إجبارية</u> في حالتين:<br>
+      &nbsp;&nbsp;أ) لما اسم المفتاح يكون مخزن جوه متغير: <span class="inline-code">const key = 'email'; console.log(user[key]);</span><br>
+      &nbsp;&nbsp;ب) لما اسم المفتاح يحتوي على مسافات أو رموز خاصة: <span class="inline-code">user["first name"]</span>.
+    </div>
+  </div>
+
+  <div class="section-block">
+    <h3>&#128187; Example Code: Object Literals, Dynamic Keys &amp; Nested Objects</h3>
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">JavaScript</span><button class="code-copy">Copy</button></div>
+      <pre><span class="cm">/* 1. Creating a Product Object */</span>
+<span class="kw">const</span> product = {
+  id: <span class="num">501</span>,
+  title: <span class="str">"Wireless Headphones"</span>,
+  price: <span class="num">150</span>,
+  category: <span class="str">"Electronics"</span>,
+  colors: [<span class="str">"Black"</span>, <span class="str">"Silver"</span>],
+  inStock: <span class="kw">true</span>,
+  rating: { score: <span class="num">4.8</span>, count: <span class="num">120</span> } <span class="cm">// Nested object!</span>
+};
+
+<span class="cm">/* 2. Accessing properties */</span>
+console.<span class="fn">log</span>(product.<span class="prop">title</span>);             <span class="cm">// Dot notation -> "Wireless Headphones"</span>
+console.<span class="fn">log</span>(product.<span class="prop">rating</span>.<span class="prop">score</span>);       <span class="cm">// Nested access -> 4.8</span>
+console.<span class="fn">log</span>(product.<span class="prop">colors</span>[<span class="num">0</span>]);          <span class="cm">// Array inside object -> "Black"</span>
+
+<span class="cm">/* 3. Dynamic Property Access with Variables */</span>
+<span class="kw">const</span> searchProperty = <span class="str">"category"</span>;
+console.<span class="fn">log</span>(product[searchProperty]);    <span class="cm">// "Electronics"</span>
+
+<span class="cm">/* 4. Adding, Updating & Deleting */</span>
+product.<span class="prop">discount</span> = <span class="num">15</span>;                   <span class="cm">// Add new property</span>
+product.<span class="prop">price</span> = <span class="num">135</span>;                      <span class="cm">// Update existing property</span>
+<span class="kw">delete</span> product.<span class="prop">inStock</span>;                  <span class="cm">// Remove property</span></pre>
+    </div>
+  </div>
+
+  <div class="live-demo">
+    <h4>&#9989; Live Demo: Object Manipulator</h4>
+    <div class="demo-target" id="objectDemo" style="font-family:var(--font-mono);font-size:.85rem">
+      { id: 501, title: "Wireless Headphones", price: 135, category: "Electronics" }
+    </div>
+    <div>
+      <button class="demo-btn cyan" onclick="demoObject('read')">Read product.title</button>
+      <button class="demo-btn pink" onclick="demoObject('add')">Add "discount: 20%"</button>
+      <button class="demo-btn green" onclick="demoObject('keys')">Object.keys()</button>
+      <button class="demo-btn red" onclick="demoObject('reset')">Reset</button>
+    </div>
+    <div class="live-output" id="objectOutput">> Click an action button above...</div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TOPIC 2: OBJECT METHODS, "THIS" KEYWORD & BUILT-IN HELPERS -->
+<!-- ============================================================ -->
+<section class="topic-section" id="topic2">
+  <div class="topic-header">
+    <div class="topic-number">2</div>
+    <h2>Object Methods &amp; "this" Keyword</h2>
+    <p class="topic-subtitle">الدوال الكائنية، فهم كلمة this، والـ Built-in Object Helpers</p>
+  </div>
+
+  <div class="section-block">
+    <h3>&#128218; الشرح التفصيلي: ما هي الـ Method ولماذا تتأثر كلمة this؟</h3>
+    <div class="arabic">
+      <strong>1. ما هي الـ Method؟</strong><br>
+      لما نحط دالة (Function) كـ Property جوه كائن، بيبقى اسمها <strong>Method</strong>. الدالة دي بتكون مسؤولة عن تنفيذ عمليات على بيانات الكائن نفسه.<br><br>
+      <strong>2. سر الكلمة المحجوزة <span class="inline-code">this</span>:</strong><br>
+      كلمة <span class="inline-code">this</span> تعني "صاحب الكود حالياً" أو الكائن الذي استدعى الدالة.<br><br>
+      ⚠️ <strong>تحذير خطير جداً للطلاب (Common Pitfall):</strong><br>
+      الـ Arrow Functions <u>مش بتمتلك</u> كلمة <span class="inline-code">this</span> خاصة بيها! لو كتبت Method باستخدام Arrow Function جوه الكائن، كلمة <span class="inline-code">this</span> هتشير للـ Window/Global Scope وهيطلع لك <span class="inline-code">undefined</span>! دايماً استخدم الـ Regular Method Syntax جوه الكائنات.
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Built-in Method</th><th>الوظيفة والناتج</th><th>مثال الاستخدام</th></tr></thead>
+        <tbody>
+          <tr><td><code>Object.keys(obj)</code></td><td>ترجع مصفوفة بأسماء كل الـ Keys في الكائن</td><td><code>['id', 'title', 'price']</code></td></tr>
+          <tr><td><code>Object.values(obj)</code></td><td>ترجع مصفوفة بقيم كل الـ Values في الكائن</td><td><code>[501, 'Headphones', 135]</code></td></tr>
+          <tr><td><code>Object.entries(obj)</code></td><td>ترجع مصفوفة ثنائية تحتوي على كل <code>[key, value]</code></td><td><code>[['price', 135], ...]</code></td></tr>
+          <tr><td><code>Object.assign(dst, src)</code></td><td>تدمج كائنين أو تعمل نسخ سطحي (Shallow Copy)</td><td><code>Object.assign({}, user)</code></td></tr>
+          <tr><td><code>Object.freeze(obj)</code></td><td>تتجمّد الكائن تماماً وتمنع أي تعديل أو إضافة أو حذف!</td><td><code>Object.freeze(config)</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <h3>&#128187; Example Code: Bank Account with Methods &amp; Object Helpers</h3>
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">JavaScript</span><button class="code-copy">Copy</button></div>
+      <pre><span class="kw">const</span> wallet = {
+  owner: <span class="str">"Yousef Eldbah"</span>,
+  balance: <span class="num">2500</span>,
+  currency: <span class="str">"EGP"</span>,
+
+  <span class="cm">/* Correct Regular Method Syntax */</span>
+  deposit(<span class="prop">amount</span>) {
+    <span class="kw">this</span>.<span class="prop">balance</span> += amount;
+    <span class="kw">return</span> <span class="str">`Success! New Balance: ${this.balance} ${this.currency}`</span>;
+  },
+
+  <span class="cm">/* ❌ Wrong: Arrow function destroys 'this' inside objects! */</span>
+  getOwnerWrong: () =&gt; {
+    <span class="kw">return</span> <span class="kw">this</span>.<span class="prop">owner</span>; <span class="cm">// undefined! 'this' points to global window object</span>
+  }
+};
+
+console.<span class="fn">log</span>(wallet.<span class="mth">deposit</span>(<span class="num">500</span>)); <span class="cm">// Success! New Balance: 3000 EGP</span>
+
+<span class="cm">/* Inspecting object keys and values */</span>
+console.<span class="fn">log</span>(Object.<span class="mth">keys</span>(wallet));   <span class="cm">// ["owner", "balance", "currency", "deposit", "getOwnerWrong"]</span>
+console.<span class="fn">log</span>(Object.<span class="mth">values</span>(wallet)); <span class="cm">// ["Yousef Eldbah", 3000, "EGP", ...]</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TOPIC 3: CONSTRUCTOR FUNCTIONS & ES6 CLASSES -->
+<!-- ============================================================ -->
+<section class="topic-section" id="topic3">
+  <div class="topic-header">
+    <div class="topic-number">3</div>
+    <h2>Constructor Functions &amp; ES6 Classes</h2>
+    <p class="topic-subtitle">إنشاء القوالب البرمجية المكررة واستخدام البرمجة كائنية التوجه (OOP)</p>
+  </div>
+
+  <div class="section-block">
+    <h3>&#128218; الشرح التفصيلي: الـ Blueprints والبرمجة الكائنية</h3>
+    <div class="arabic">
+      <strong>لماذا نحتاج الـ ES6 Classes؟</strong><br>
+      لو الموقع بتاعك فيه 10,000 مستخدم، مش هتكتب كائن لكل مستخدم يدوياً بالطريقة اللي فاتت!<br>
+      بنعمل <strong>Class</strong> (مخطط هندسي)، وبنستخدم كلمة <span class="inline-code">new</span> عشان ننشئ نسخة (Instance) لكل مستخدم جديد في خطوة واحدة.<br>
+      الـ Class بتحتوي على <strong><span class="inline-code">constructor()</span></strong> وهي الدالة التي تنفذ فوراً لحظة بناء الكائن لتمرير البيانات الأولية.
+    </div>
+  </div>
+
+  <div class="section-block">
+    <h3>&#128187; Example Code: ES6 Class Architecture</h3>
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">JavaScript</span><button class="code-copy">Copy</button></div>
+      <pre><span class="kw">class</span> <span class="fn">User</span> {
+  <span class="cm">/* Constructor runs automatically upon 'new User()' */</span>
+  <span class="kw">constructor</span>(<span class="prop">id</span>, <span class="prop">name</span>, <span class="prop">role</span> = <span class="str">"Student"</span>) {
+    <span class="kw">this</span>.<span class="prop">id</span> = id;
+    <span class="kw">this</span>.<span class="prop">name</span> = name;
+    <span class="kw">this</span>.<span class="prop">role</span> = role;
+  }
+
+  <span class="cm">/* Instance Method shared by all users */</span>
+  getBadge() {
+    <span class="kw">return</span> <span class="str">`[${this.role.toUpperCase()}] ${this.name}`</span>;
+  }
+}
+
+<span class="cm">/* Creating instances using 'new' */</span>
+<span class="kw">const</span> u1 = <span class="kw">new</span> <span class="fn">User</span>(<span class="num">1</span>, <span class="str">"Ahmed Ali"</span>);
+<span class="kw">const</span> u2 = <span class="kw">new</span> <span class="fn">User</span>(<span class="num">2</span>, <span class="str">"Sara Hassan"</span>, <span class="str">"Instructor"</span>);
+
+console.<span class="fn">log</span>(u1.<span class="mth">getBadge</span>()); <span class="cm">// "[STUDENT] Ahmed Ali"</span>
+console.<span class="fn">log</span>(u2.<span class="mth">getBadge</span>()); <span class="cm">// "[INSTRUCTOR] Sara Hassan"</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TOPIC 4: JAVASCRIPT ARRAYS BASICS -->
+<!-- ============================================================ -->
+<section class="topic-section" id="topic4">
+  <div class="topic-header">
+    <div class="topic-number">4</div>
+    <h2>JavaScript Arrays Basics</h2>
+    <p class="topic-subtitle">المصفوفات: كيفية تخزين القوائم، الفهرسة (Indexing)، وطول المصفوفة</p>
+  </div>
+
+  <div class="section-block">
+    <h3>&#128218; الشرح التفصيلي: متى نستخدم Array ومتى نستخدم Object؟</h3>
+    <div class="use-case-box">
+      <div class="title">&#128161; الفرق الجوهري في اختيار بناء البيانات:</div>
+      - نستخدم <strong>Object</strong> عندما نريد وصف <u>عنصر مفرد واحد</u> بخصائص متنوعة (مثل: صفات مستخدم معين).<br>
+      - نستخدم <strong>Array</strong> عندما نريد تخزين <u>قائمة مرتبة من العناصر المتشابهة</u> (مثل: قائمة منتجات المتجر، قائمة الطلاب).<br>
+      - الشكل الأقوى في برمجة الويب هو: <strong>Array of Objects</strong> <code>[{...}, {...}, {...}]</code>!
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TOPIC 5: ESSENTIAL ARRAY METHODS -->
+<!-- ============================================================ -->
+<section class="topic-section" id="topic5">
+  <div class="topic-header">
+    <div class="topic-number">5</div>
+    <h2>Essential Array Methods</h2>
+    <p class="topic-subtitle">دواّل التعديل والقص والبحث: push, pop, shift, unshift, splice, slice, includes</p>
+  </div>
+
+  <div class="section-block">
+    <h3>&#128218; جدول دواّل المصفوفات الشامل ومقارنة التعديل</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Method</th><th>الوظيفة الاستخدامية</th><th>هل تعدل المصفوفة الأصلية؟ (Mutate)</th></tr></thead>
+        <tbody>
+          <tr><td><code>push(val)</code></td><td>إضافة عنصر في <strong>آخر</strong> المصفوفة</td><td>نعم (Mutates)</td></tr>
+          <tr><td><code>pop()</code></td><td>حذف آخر عنصر من المصفوفة وإرجاعه</td><td>نعم (Mutates)</td></tr>
+          <tr><td><code>unshift(val)</code></td><td>إضافة عنصر في <strong>أول</strong> المصفوفة</td><td>نعم (Mutates)</td></tr>
+          <tr><td><code>shift()</code></td><td>حذف أول عنصر من المصفوفة</td><td>نعم (Mutates)</td></tr>
+          <tr><td><code>splice(index, count, newItem)</code></td><td>السكين السويسري: إضافة أو حذف أو استبدال عناصر من أي مكان!</td><td>نعم (Mutates)</td></tr>
+          <tr><td><code>slice(start, end)</code></td><td>قص جزء من المصفوفة وإرجاعه في <strong>مصفوفة جديدة</strong> بدون لمس الأصل!</td><td>❌ لا (Non-mutating)</td></tr>
+          <tr><td><code>includes(val)</code></td><td>التحقق هل العنصر موجود بالمصفوفة؟ (يرجع true/false)</td><td>❌ لا (Non-mutating)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="live-demo">
+    <h4>&#9989; Live Demo: Visual Array Mutator</h4>
+    <div class="array-vis" id="arrayVisualizer">
+      <div class="array-item"><span class="array-index">0</span> HTML</div>
+      <div class="array-item"><span class="array-index">1</span> CSS</div>
+      <div class="array-item"><span class="array-index">2</span> JavaScript</div>
+    </div>
+    <div>
+      <button class="demo-btn green" onclick="demoArray('push')">push("React")</button>
+      <button class="demo-btn red" onclick="demoArray('pop')">pop()</button>
+      <button class="demo-btn cyan" onclick="demoArray('unshift')">unshift("Git")</button>
+      <button class="demo-btn pink" onclick="demoArray('shift')">shift()</button>
+    </div>
+    <div class="live-output" id="arrayOutput">> Current Array: ["HTML", "CSS", "JavaScript"]</div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TOPIC 6: ARRAY ITERATION & FUNCTIONAL METHODS -->
+<!-- ============================================================ -->
+<section class="topic-section" id="topic6">
+  <div class="topic-header">
+    <div class="topic-number">6</div>
+    <h2>Array Iteration (map, filter, reduce, find)</h2>
+    <p class="topic-subtitle">الدوران والتحويل الذكي بدون كتابة for loops معقدة</p>
+  </div>
+
+  <div class="section-block">
+    <h3>&#128218; الشرح التفصيلي: متى نستخدم كل ميثود بالظبط؟</h3>
+    <div class="arabic">
+      1. <strong><span class="inline-code">forEach(item =&gt; {})</span>:</strong> بنستخدمها لما نكون عايزين نلف على العناصر وننفذ حاجة لكل عنصر (زي طباعة أو تعديل DOM). <u>مش بترجع مصفوفة جديدة</u>.<br><br>
+      2. <strong><span class="inline-code">map(item =&gt; newItem)</span>:</strong> بنستخدمها لما نكون عايزين <strong>نحّول كل عنصر</strong> في المصفوفة لشكل تاني. بترجع مصفوفة جديدة بنفس العدد بالضبط (مثال: تحويل أسعار الأرقام لنصوص بها علامة $).<br><br>
+      3. <strong><span class="inline-code">filter(item =&gt; condition)</span>:</strong> بنستخدمها للفلترة والبحث! بترجع <strong>مصفوفة جديدة تحوي فقط العناصر اللي حققت الشرط</strong> (مثال: فلترة المنتجات التي سعرها أقل من 100$).<br><br>
+      4. <strong><span class="inline-code">reduce((acc, curr) =&gt; acc + curr, 0)</span>:</strong> بنستخدمها لتجميع عناصر المصفوفة كلها في قيمة واحدة فقط (مثال: حساب الإجمالي كلي لأسعار المنتجات في السلة).<br><br>
+      5. <strong><span class="inline-code">find(item =&gt; condition)</span>:</strong> بترجع <strong>أول عنصر مفرد</strong> يحقق الشرط (مثال: إيجاد مستخدم بالـ ID).
+    </div>
+  </div>
+
+  <div class="section-block">
+    <h3>&#128187; Example Code: Modern Functional Pipeline</h3>
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">JavaScript</span><button class="code-copy">Copy</button></div>
+      <pre><span class="kw">const</span> products = [
+  { id: <span class="num">1</span>, name: <span class="str">"Laptop"</span>, price: <span class="num">1000</span>, category: <span class="str">"Tech"</span> },
+  { id: <span class="num">2</span>, name: <span class="str">"Mouse"</span>, price: <span class="num">25</span>, category: <span class="str">"Tech"</span> },
+  { id: <span class="num">3</span>, name: <span class="str">"Shirt"</span>, price: <span class="num">40</span>, category: <span class="str">"Fashion"</span> }
+];
+
+<span class="cm">/* 1. filter(): Get all Tech items */</span>
+<span class="kw">const</span> techProducts = products.<span class="mth">filter</span>(<span class="prop">p</span> =&gt; p.<span class="prop">category</span> === <span class="str">"Tech"</span>);
+
+<span class="cm">/* 2. map(): Extract product names */</span>
+<span class="kw">const</span> productNames = products.<span class="mth">map</span>(<span class="prop">p</span> =&gt; p.<span class="prop">name</span>); <span class="cm">// ["Laptop", "Mouse", "Shirt"]</span>
+
+<span class="cm">/* 3. reduce(): Calculate total stock value */</span>
+<span class="kw">const</span> grandTotal = products.<span class="mth">reduce</span>((<span class="prop">total</span>, <span class="prop">p</span>) =&gt; total + p.<span class="prop">price</span>, <span class="num">0</span>); <span class="cm">// 1065</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TOPIC 7: ES6+ MODERN SYNTAX -->
+<!-- ============================================================ -->
+<section class="topic-section" id="topic7">
+  <div class="topic-header">
+    <div class="topic-number">7</div>
+    <h2>ES6+ Modern Syntax Essentials</h2>
+    <p class="topic-subtitle">الدوال السهمية (Arrow Functions)، التفكيك (Destructuring)، الـ Spread Operator</p>
+  </div>
+
+  <div class="section-block">
+    <h3>&#128218; الشرح التفصيلي: الـ Destructuring والـ Spread Operator</h3>
+    <div class="arabic">
+      - <strong>Destructuring (التفكيك):</strong> بدل ما تكتب <span class="inline-code">const name = user.name; const age = user.age;</span> بنكتب بخطوة واحدة: <span class="inline-code">const { name, age } = user;</span><br>
+      - <strong>Spread Operator (<span class="inline-code">...</span>):</strong> بيعمل "فك وتفريغ" لعناصر مصفوفة أو كائن جوه مصفوفة/كائن جديد. بنستخدمه للنسخ الآمن بدون ما نعدل على الأصل (Immutability).
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TOPIC 8: WEB STORAGE API — LOCALSTORAGE & SESSIONSTORAGE -->
+<!-- ============================================================ -->
+<section class="topic-section" id="topic8">
+  <div class="topic-header">
+    <div class="topic-number">8</div>
+    <h2>Web Storage API — LocalStorage</h2>
+    <p class="topic-subtitle">حفظ البيانات بشكل دائم في متصفح المستخدم باستخدام LocalStorage و JSON</p>
+  </div>
+
+  <div class="section-block">
+    <h3>&#128218; الشرح التفصيلي: ما هو LocalStorage وكيف يعمل؟</h3>
+    <p>The <strong>LocalStorage API</strong> allows web applications to store key-value data directly inside the user's browser persistently — even after closing the browser tab or restarting the computer!</p>
+
+    <div class="arabic">
+      <strong>كل ما تحتاج معرفته عن LocalStorage:</strong><br>
+      1. <strong>الاستمرارية:</strong> البيانات بتفضل محفوظة إلى الأبد لحد ما المتصفح يمسحها أو كود الـ JS يمسحها.<br>
+      2. <strong>المساحة:</strong> حوالي 5MB لكل دُومين (مساحة ضخمة جداً للنصوص والكائنات).<br>
+      3. ❌ <strong>القيد الأهم:</strong> LocalStorage <u>بتخزن نصوص فقط (Strings)</u>! لو حاولت تخزن كائن أو مصفوفة مباشرةً، المتصفح هيحولها لنص غريب: <span class="inline-code">"[object Object]"</span> ويفسد البيانات!<br><br>
+      💡 <strong>الحل السحري:</strong><br>
+      - <strong>قبل الحفظ:</strong> نحول الكائن/المصفوفة لنص بـ <strong><span class="inline-code">JSON.stringify(data)</span></strong>.<br>
+      - <strong>بعد القراءة:</strong> نرجع النص لكائن/مصفوفة بـ <strong><span class="inline-code">JSON.parse(stringData)</span></strong>.
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Method</th><th>الوظيفة</th><th>الكود النموذجي</th></tr></thead>
+        <tbody>
+          <tr><td><code>localStorage.setItem(key, val)</code></td><td>حفظ قيمة في الـ LocalStorage</td><td><code>localStorage.setItem('user', JSON.stringify(obj))</code></td></tr>
+          <tr><td><code>localStorage.getItem(key)</code></td><td>قراءة قيمة من الـ LocalStorage</td><td><code>const data = JSON.parse(localStorage.getItem('user'))</code></td></tr>
+          <tr><td><code>localStorage.removeItem(key)</code></td><td>حذف مفتاح معين من الـ Storage</td><td><code>localStorage.removeItem('user')</code></td></tr>
+          <tr><td><code>localStorage.clear()</code></td><td>مسح كل بيانات الموقع المخزنة تماماً</td><td><code>localStorage.clear()</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <h3>&#128187; Example Code: Safe LocalStorage Helper Functions</h3>
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">JavaScript</span><button class="code-copy">Copy</button></div>
+      <pre><span class="cm">/* Safe Object Saving */</span>
+<span class="kw">function</span> <span class="fn">saveToStorage</span>(<span class="prop">key</span>, <span class="prop">data</span>) {
+  localStorage.<span class="mth">setItem</span>(key, JSON.<span class="mth">stringify</span>(data));
+}
+
+<span class="cm">/* Safe Object Retrieval with Fallback */</span>
+<span class="kw">function</span> <span class="fn">loadFromStorage</span>(<span class="prop">key</span>) {
+  <span class="kw">const</span> raw = localStorage.<span class="mth">getItem</span>(key);
+  <span class="kw">return</span> raw ? JSON.<span class="mth">parse</span>(raw) : []; <span class="cm">// Returns empty array if null!</span>
+}</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TOPIC 9: FULL CRUD OPERATIONS ARCHITECTURE -->
+<!-- ============================================================ -->
+<section class="topic-section" id="topic9">
+  <div class="topic-header">
+    <div class="topic-number">9</div>
+    <h2>Complete CRUD Operations Architecture</h2>
+    <p class="topic-subtitle">دورة حياة البيانات الكاملة: Create, Read, Update, Delete &amp; Search</p>
+  </div>
+
+  <div class="section-block">
+    <h3>&#128218; الشرح التفصيلي: ما هي عمليات الـ CRUD؟</h3>
+    <div class="arabic">
+      كلمة <strong>CRUD</strong> اختصار لأهم 4 عمليات بيعتمد عليهم أي موقع وتطبيق في العالم:<br>
+      - <strong>C (Create):</strong> إضافة عنصر جديد (عن طريق Form -> Push in Array -> Save Storage).<br>
+      - <strong>R (Read):</strong> قراءة وعرض البيانات في الجدول أو الصفحة (Get from Storage -> Map/Loop -> DOM Render).<br>
+      - <strong>U (Update):</strong> تعديل عنصر موجود (Fill Form -> Find by Index/ID -> Update Object -> Save Storage).<br>
+      - <strong>D (Delete):</strong> حذف عنصر من القائمة (Filter by ID -> Update Storage -> Re-render).<br>
+      - <strong>S (Search):</strong> البحث الفوري بفلترة القائمة بواسطة <span class="inline-code">filter()</span> و <span class="inline-code">includes()</span>.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- FULL CRUD PRACTICE APPLICATION -->
+<!-- ============================================================ -->
+<section class="topic-section" id="project">
+  <div class="topic-header">
+    <div class="topic-number">&#9989;</div>
+    <h2>Full CRUD Practice Project: Product Manager</h2>
+    <p class="topic-subtitle">تطبيق إداري كامل لإضافة، عرض، تعديل، حذف، وبحث المنتجات مع الحفظ الدائم في LocalStorage!</p>
+  </div>
+
+  <div class="section-block">
+    <p>This production-ready app combines everything in Session 13: Array of Objects, ES6+ syntax, LocalStorage persistence, and complete DOM CRUD operations!</p>
+
+    <div class="crud-app">
+      <!-- Header & Stats -->
+      <div class="crud-header">
+        <h3>&#128722; Product Inventory System</h3>
+        <p>Full LocalStorage CRUD Application &middot; Session 13</p>
+        <div class="crud-stats">
+          <div class="crud-stat">
+            <span class="stat-num" id="crudStatTotal" style="color:var(--accent-purple)">0</span>
+            <div class="stat-label">Total Products</div>
+          </div>
+          <div class="crud-stat">
+            <span class="stat-num" id="crudStatVal" style="color:var(--accent-green)">$0</span>
+            <div class="stat-label">Inventory Value (reduce)</div>
+          </div>
+          <div class="crud-stat">
+            <span class="stat-num" id="crudStatAvg" style="color:var(--accent-cyan)">$0</span>
+            <div class="stat-label">Avg Price</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Form -->
+      <div class="crud-form">
+        <input type="text" class="crud-input" id="pTitle" placeholder="Product Title...">
+        <input type="number" class="crud-input" id="pPrice" placeholder="Price ($)..." min="1">
+        <select class="crud-input" id="pCategory">
+          <option value="Electronics">💻 Electronics</option>
+          <option value="Clothing">👕 Clothing</option>
+          <option value="Books">📚 Books</option>
+        </select>
+        <div class="crud-form-full" style="display:flex;gap:10px;margin-top:4px">
+          <button class="crud-btn" id="crudSubmitBtn" onclick="handleSubmit()">+ Add Product</button>
+          <button class="crud-btn cancel" id="crudCancelBtn" onclick="resetForm()" style="display:none">Cancel Edit</button>
+        </div>
+      </div>
+
+      <!-- Toolbar: Search & Clear -->
+      <div class="crud-toolbar">
+        <input type="text" class="crud-search" id="crudSearchInput" placeholder="🔍 Search products by title or category..." onkeyup="renderProducts()">
+        <button class="btn-action delete" onclick="clearAllProducts()" style="padding:8px 16px">Clear All Data</button>
+      </div>
+
+      <!-- Product Table -->
+      <div class="crud-table-wrapper">
+        <table class="crud-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Product Title</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="productTableBody">
+            <!-- Dynamically Rendered -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- INTERVIEW QUESTIONS -->
+<!-- ============================================================ -->
+<section class="topic-section" id="interview">
+  <div class="topic-header">
+    <div class="topic-number">&#127891;</div>
+    <h2>Interview Prep</h2>
+    <p class="topic-subtitle">أسئلة المقابلات الفنية الشائعة حول Objects, LocalStorage و CRUD</p>
+  </div>
+
+  <div class="section-block">
+    <div class="collapsible">
+      <div class="collapsible-header">Q1: Why do we use JSON.stringify() and JSON.parse() with LocalStorage? <span class="arrow">&#9662;</span></div>
+      <div class="collapsible-body">
+        <p><strong>Answer:</strong> LocalStorage can only store plain text strings. Passing a JavaScript object directly causes it to be implicitly converted to <code>"[object Object]"</code>, losing all original key-value data. <code>JSON.stringify()</code> serializes objects into formatted JSON strings before storing, and <code>JSON.parse()</code> deserializes the JSON string back into a functional JS object/array upon retrieval.</p>
+      </div>
+    </div>
+    <div class="collapsible">
+      <div class="collapsible-header">Q2: What is the main difference between LocalStorage and SessionStorage? <span class="arrow">&#9662;</span></div>
+      <div class="collapsible-body">
+        <p><strong>Answer:</strong> <code>localStorage</code> data persists indefinitely until manually cleared by the user or code. <code>sessionStorage</code> data is temporary and gets automatically erased as soon as the user closes the current browser tab or window.</p>
+      </div>
+    </div>
+    <div class="collapsible">
+      <div class="collapsible-header">Q3: How does Array.prototype.splice() differ from Array.prototype.slice()? <span class="arrow">&#9662;</span></div>
+      <div class="collapsible-body">
+        <p><strong>Answer:</strong> <code>splice()</code> <strong>mutates</strong> the original array by deleting, replacing, or inserting elements in-place. <code>slice()</code> is a pure non-mutating method that returns a shallow copy of a portion of the array without modifying the original array.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- MCQ QUIZ -->
+<!-- ============================================================ -->
+<section class="topic-section" id="mcq">
+  <div class="topic-header">
+    <div class="topic-number">&#128203;</div>
+    <h2>Interactive MCQ Quiz</h2>
+    <p class="topic-subtitle">اختبر معلوماتك لتقييم استيعابك للمحاضرة الثالثة عشرة</p>
+  </div>
+
+  <div class="quiz">
+    <div class="quiz-question">
+      <div class="quiz-q">1. Which method is used to convert a JavaScript object into a JSON string?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this,false)">JSON.parse()</div>
+        <div class="quiz-option" onclick="checkAnswer(this,true)">JSON.stringify()</div>
+        <div class="quiz-option" onclick="checkAnswer(this,false)">Object.toString()</div>
+        <div class="quiz-option" onclick="checkAnswer(this,false)">localStorage.encode()</div>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q">2. In CRUD architecture, which array method is cleanest for implementing the Delete (D) operation by ID?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this,false)">array.map()</div>
+        <div class="quiz-option" onclick="checkAnswer(this,true)">array.filter(item => item.id !== targetId)</div>
+        <div class="quiz-option" onclick="checkAnswer(this,false)">array.reduce()</div>
+        <div class="quiz-option" onclick="checkAnswer(this,false)">array.forEach()</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CHEAT SHEET -->
+<!-- ============================================================ -->
+<section class="topic-section" id="cheatsheet">
+  <div class="topic-header">
+    <div class="topic-number">&#128196;</div>
+    <h2>Session Cheat Sheet</h2>
+    <p class="topic-subtitle">مرجع سريع لأهم أكواد الكائنات والمصفوفات و LocalStorage و CRUD</p>
+  </div>
+
+  <div class="cheat-sheet">
+    <div class="cheat-item">
+      <h5>Object Operations</h5>
+      <code>const obj = { a: 1 }</code>
+      <code>Object.keys(obj)</code>
+      <code>Object.values(obj)</code>
+      <code>Object.freeze(obj)</code>
+    </div>
+    <div class="cheat-item">
+      <h5>Array Iterators</h5>
+      <code>arr.map(x => x * 2)</code>
+      <code>arr.filter(x => x > 5)</code>
+      <code>arr.reduce((a,b) => a+b, 0)</code>
+      <code>arr.find(x => x.id === 1)</code>
+    </div>
+    <div class="cheat-item">
+      <h5>LocalStorage API</h5>
+      <code>localStorage.setItem('k', str)</code>
+      <code>localStorage.getItem('k')</code>
+      <code>JSON.stringify(object)</code>
+      <code>JSON.parse(jsonString)</code>
+    </div>
+    <div class="cheat-item">
+      <h5>CRUD Pipeline</h5>
+      <code>// Create: arr.push(item)</code>
+      <code>// Read: arr.forEach(render)</code>
+      <code>// Update: arr[i] = updated</code>
+      <code>// Delete: arr.filter(x => x.id !== id)</code>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SUMMARY -->
+<!-- ============================================================ -->
+<section class="topic-section" id="summary">
+  <div class="topic-header">
+    <div class="topic-number">&#128214;</div>
+    <h2>Summary</h2>
+    <p class="topic-subtitle">ملخص Session 13 — JS Data, LocalStorage &amp; CRUD</p>
+  </div>
+
+  <div class="section-block">
+    <div class="card" style="border-left:4px solid var(--accent-purple)">
+      <h3>&#128218; What We Learned Today</h3>
+      <ol style="padding-left:24px;color:var(--text-secondary);font-size:.95rem;line-height:2">
+        <li><strong>Objects &amp; Methods:</strong> نمذجة البيانات المعقدة والوصول بالـ Dot والـ Bracket Notation.</li>
+        <li><strong>Classes &amp; OOP:</strong> إنشاء القوالب المكررة عبر ES6 Classes.</li>
+        <li><strong>Array Functional Methods:</strong> احتراف التحويل والفلترة بـ <code>map</code>, <code>filter</code>, <code>reduce</code>.</li>
+        <li><strong>ES6+ Modern Syntax:</strong> Arrow functions, Destructuring, والـ Spread Operator.</li>
+        <li><strong>LocalStorage Persistence:</strong> حفظ واسترجاع البيانات بـ <code>JSON.stringify</code> و <code>JSON.parse</code>.</li>
+        <li><strong>Full LocalStorage CRUD Application:</strong> تطبيق متكامل لإدارة المنتجات (Create, Read, Update, Delete, Search).</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT SESSION -->
+<section class="topic-section" id="next">
+  <div class="topic-header">
+    <div class="topic-number">&#9654;</div>
+    <h2>Next Session Preview</h2>
+    <p class="topic-subtitle">معاينة Session 14 — Asynchronous JavaScript (Promises &amp; Fetch API)</p>
+  </div>
+  <div class="section-block">
+    <div class="card" style="border-left:4px solid var(--accent-cyan)">
+      <h3>&#9889; Session 14: Asynchronous JS &amp; APIs</h3>
+      <ul class="objectives">
+        <li>Promises, Async/Await &amp; Event Loop.</li>
+        <li>Fetching real REST APIs using <code>fetch()</code>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>Web Design Bootcamp &middot; Session 13: Objects, Arrays, ES6+ &amp; LocalStorage CRUD</p>
+  <p style="margin-top:8px">Created by <a href="https://www.linkedin.com/in/yousef-eldbah/" target="_blank">Yousef Eldbah</a> &middot; Instructor @ NTI</p>
+  <p style="margin-top:4px;color:var(--text-muted)">&copy; 2025 MindLoop Academy. All rights reserved.</p>
+</footer>
+
+</div>
+</main>
+
+<script>
+// ===== SIDEBAR TOGGLE =====
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
+
+// ===== COPY CODE =====
+document.addEventListener('click',function(e){
+  if(e.target.classList.contains('code-copy')){
+    const pre=e.target.closest('.code-block').querySelector('pre');
+    navigator.clipboard.writeText(pre.textContent).then(()=>{
+      e.target.textContent='Copied!';e.target.classList.add('copied');
+      setTimeout(()=>{e.target.textContent='Copy';e.target.classList.remove('copied')},2000);
+    });
+  }
+});
+
+// ===== COLLAPSIBLES =====
+document.addEventListener('click',function(e){
+  const hdr=e.target.closest('.collapsible-header');
+  if(hdr) hdr.closest('.collapsible').classList.toggle('open');
+});
+
+// ===== QUIZ =====
+function checkAnswer(el,correct){
+  if(el.parentElement.style.pointerEvents==='none') return;
+  el.classList.add(correct?'correct':'wrong');
+  if(!correct){
+    el.parentElement.querySelectorAll('.quiz-option').forEach(o=>{
+      if(o.onclick&&o.onclick.toString().includes('true')) o.classList.add('correct');
+    });
+  }
+  el.parentElement.style.pointerEvents='none';
+}
+
+// ===== PROGRESS BAR =====
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const pct=Math.round((h.scrollTop/(h.scrollHeight-h.clientHeight))*100)||0;
+  document.getElementById('progressBar').style.width=pct+'%';
+  document.getElementById('progressText').textContent=pct+'% Complete';
+  
+  let current='';
+  document.querySelectorAll('[id]').forEach(s=>{if(window.scrollY>=s.offsetTop-100)current=s.id});
+  document.querySelectorAll('.sidebar-link').forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+current));
+});
+
+// ===== SEARCH FILTER =====
+function filterTopics(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('.sidebar-link').forEach(l=>{l.style.display=l.textContent.toLowerCase().includes(q)?'':'none'});
+}
+
+// ===== LIVE DEMO FUNCTIONS =====
+
+// Topic 1: Object Demo
+let sampleUser = { id: 501, title: "Wireless Headphones", price: 135, category: "Electronics" };
+function demoObject(action){
+  const el = document.getElementById('objectDemo');
+  const out = document.getElementById('objectOutput');
+  if(action === 'read'){
+    out.textContent = `> sampleUser.title => "${sampleUser.title}"`;
+  } else if(action === 'add'){
+    sampleUser.discount = "20%";
+    el.textContent = JSON.stringify(sampleUser, null, 2);
+    out.textContent = `> Added key "discount": "20%". Updated object!`;
+  } else if(action === 'keys'){
+    out.textContent = `> Object.keys(sampleUser) => [${Object.keys(sampleUser).map(k=>`"${k}"`).join(', ')}]`;
+  } else {
+    sampleUser = { id: 501, title: "Wireless Headphones", price: 135, category: "Electronics" };
+    el.textContent = '{ id: 501, title: "Wireless Headphones", price: 135, category: "Electronics" }';
+    out.textContent = '> Reset object to original state.';
+  }
+}
+
+// Topic 5: Array Mutators Demo
+let demoArr = ["HTML", "CSS", "JavaScript"];
+function renderArrayVis(){
+  const vis = document.getElementById('arrayVisualizer');
+  const out = document.getElementById('arrayOutput');
+  vis.innerHTML = '';
+  demoArr.forEach((item, index)=>{
+    const el = document.createElement('div');
+    el.className = 'array-item';
+    el.innerHTML = `<span class="array-index">${index}</span> ${item}`;
+    vis.appendChild(el);
+  });
+  out.textContent = `> Current Array: [${demoArr.map(x=>`"${x}"`).join(', ')}]`;
+}
+function demoArray(action){
+  if(action === 'push') demoArr.push("React");
+  else if(action === 'pop') demoArr.pop();
+  else if(action === 'unshift') demoArr.unshift("Git");
+  else if(action === 'shift') demoArr.shift();
+  renderArrayVis();
+}
+
+// ===== FULL LOCALSTORAGE CRUD APP LOGIC =====
+const STORAGE_KEY = 'nti_bootcamp_products';
+let products = [];
+let editIndex = null;
+
+// Initial Load from LocalStorage
+function initApp(){
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if(saved){
+    try { products = JSON.parse(saved); } catch(e){ products = []; }
+  } else {
+    // Default seed data
+    products = [
+      { id: 101, title: "MacBook Pro 16", price: 2400, category: "Electronics" },
+      { id: 102, title: "Developer Hoodie", price: 65, category: "Clothing" },
+      { id: 103, title: "Clean Code Book", price: 45, category: "Books" }
+    ];
+    saveProducts();
+  }
+  renderProducts();
+}
+
+function saveProducts(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+}
+
+// C & U: Create / Update
+function handleSubmit(){
+  const titleIn = document.getElementById('pTitle');
+  const priceIn = document.getElementById('pPrice');
+  const catIn = document.getElementById('pCategory');
+
+  const title = titleIn.value.trim();
+  const price = Number(priceIn.value);
+  const category = catIn.value;
+
+  if(!title || isNaN(price) || price <= 0){
+    alert("Please enter a valid title and positive price!");
+    return;
+  }
+
+  if(editIndex !== null){
+    // Update existing product
+    products[editIndex] = { ...products[editIndex], title, price, category };
+    editIndex = null;
+  } else {
+    // Create new product
+    const newProd = {
+      id: Date.now(),
+      title,
+      price,
+      category
+    };
+    products.push(newProd);
+  }
+
+  saveProducts();
+  resetForm();
+  renderProducts();
+}
+
+function editProduct(index){
+  editIndex = index;
+  const prod = products[index];
+  document.getElementById('pTitle').value = prod.title;
+  document.getElementById('pPrice').value = prod.price;
+  document.getElementById('pCategory').value = prod.category;
+
+  const btn = document.getElementById('crudSubmitBtn');
+  btn.textContent = "✓ Update Product";
+  btn.className = "crud-btn update";
+  document.getElementById('crudCancelBtn').style.display = "inline-block";
+}
+
+function deleteProduct(index){
+  if(confirm("Are you sure you want to delete this product?")){
+    products.splice(index, 1);
+    saveProducts();
+    renderProducts();
+  }
+}
+
+function clearAllProducts(){
+  if(confirm("Warning: This will clear all stored products from LocalStorage!")){
+    products = [];
+    saveProducts();
+    renderProducts();
+  }
+}
+
+function resetForm(){
+  document.getElementById('pTitle').value = '';
+  document.getElementById('pPrice').value = '';
+  editIndex = null;
+  
+  const btn = document.getElementById('crudSubmitBtn');
+  btn.textContent = "+ Add Product";
+  btn.className = "crud-btn";
+  document.getElementById('crudCancelBtn').style.display = "none";
+}
+
+// R & S: Read & Search Filter
+function renderProducts(){
+  const tbody = document.getElementById('productTableBody');
+  const searchQuery = document.getElementById('crudSearchInput').value.toLowerCase().trim();
+
+  let filtered = products;
+  if(searchQuery){
+    filtered = products.filter(p => 
+      p.title.toLowerCase().includes(searchQuery) || 
+      p.category.toLowerCase().includes(searchQuery)
+    );
+  }
+
+  tbody.innerHTML = '';
+  if(filtered.length === 0){
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:30px;color:var(--text-muted)">No matching products found in inventory.</td></tr>`;
+  } else {
+    filtered.forEach((prod, idx) => {
+      const realIndex = products.findIndex(p => p.id === prod.id);
+      const catClass = prod.category === 'Electronics' ? 'badge-electronics' : (prod.category === 'Clothing' ? 'badge-clothing' : 'badge-books');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td style="font-family:var(--font-mono);color:var(--text-muted)">#${prod.id.toString().slice(-4)}</td>
+        <td style="font-weight:600;color:#fff">${escapeHtml(prod.title)}</td>
+        <td><span class="crud-badge ${catClass}">${prod.category}</span></td>
+        <td style="color:var(--accent-green);font-weight:700">$${prod.price.toLocaleString()}</td>
+        <td>
+          <div class="crud-actions">
+            <button class="btn-action edit" onclick="editProduct(${realIndex})">✏️ Edit</button>
+            <button class="btn-action delete" onclick="deleteProduct(${realIndex})">🗑️ Delete</button>
+          </div>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  // Update Stats using reduce & map
+  const total = products.length;
+  const totalVal = products.reduce((acc, p) => acc + p.price, 0);
+  const avg = total > 0 ? Math.round(totalVal / total) : 0;
+
+  document.getElementById('crudStatTotal').textContent = total;
+  document.getElementById('crudStatVal').textContent = `$${totalVal.toLocaleString()}`;
+  document.getElementById('crudStatAvg').textContent = `$${avg.toLocaleString()}`;
+}
+
+function escapeHtml(text){
+  const d = document.createElement('div');
+  d.appendChild(document.createTextNode(text));
+  return d.innerHTML;
+}
+
+initApp();
+</script>
+</body>
+</html>
